@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="custom_components/pipup/brand/dark_logo@2x.png">
+    <img alt="PiPup" src="custom_components/pipup/brand/logo@2x.png" width="358">
+  </picture>
+</p>
+
 # PiPup for Home Assistant
 
 A [Home Assistant](https://www.home-assistant.io/) custom integration for
