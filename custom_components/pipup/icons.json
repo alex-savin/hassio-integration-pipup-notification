@@ -1,0 +1,48 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "screen": {
+        "default": "mdi:television",
+        "state": {
+          "off": "mdi:television-off"
+        }
+      },
+      "popup": {
+        "default": "mdi:message-outline",
+        "state": {
+          "on": "mdi:message-badge"
+        }
+      },
+      "overlay_permission": {
+        "default": "mdi:layers-outline",
+        "state": {
+          "on": "mdi:layers-off-outline"
+        }
+      }
+    },
+    "sensor": {
+      "popups": {
+        "default": "mdi:message-text-outline"
+      },
+      "last_popup": {
+        "default": "mdi:message-arrow-right-outline"
+      }
+    },
+    "button": {
+      "wake": {
+        "default": "mdi:power"
+      },
+      "dismiss": {
+        "default": "mdi:close-box-multiple-outline"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "service": "mdi:message-plus-outline"
+    },
+    "dismiss": {
+      "service": "mdi:message-off-outline"
+    }
+  }
+}
