@@ -269,7 +269,7 @@
         },
         "camera_mode": {
           "name": "Modo da câmera",
-          "description": "Ao vivo MJPEG (mjpeg, padrão): pelo proxy de câmera do Home Assistant. Stream HLS (stream): pela integração stream, que precisa estar configurada; alguns segundos de atraso. Instantâneo (snapshot): uma imagem enviada à TV, sem botões."
+          "description": "MJPEG ao vivo (mjpeg, padrão): pelo proxy de câmera do Home Assistant. Stream HLS (stream): pela integração stream, que precisa estar configurada; alguns segundos de atraso. Instantâneo (snapshot): uma imagem enviada à TV, sem botões."
         },
         "whep_uri": {
           "name": "URL WHEP",
@@ -297,7 +297,7 @@
         },
         "decoder": {
           "name": "Decodificador de vídeo",
-          "description": "Automático (auto), Hardware (hardware) ou Software (software). Software ajuda TVs cujo decodificador de hardware está ocupado com a TV ao vivo. Exige o PiPup 0.5.0."
+          "description": "Automático (auto), hardware ou software. Software ajuda TVs cujo decodificador de hardware está ocupado com a TV ao vivo. Exige o PiPup 0.5.0."
         },
         "grid_columns": {
           "name": "Colunas da grade",
