@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Añadir una TV PiPup",
+        "description": "Introduce la dirección del Android TV que ejecuta PiPup. El token solo es necesario si has activado la autenticación en el dispositivo.",
+        "data": {
+          "host": "Host",
+          "port": "Puerto",
+          "token": "Token (opcional)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Añadir una TV PiPup",
+        "description": "Se ha descubierto una TV PiPup en {host}. ¿Quieres añadirla a Home Assistant? Introduce un token solo si la autenticación está activada en el dispositivo.",
+        "data": {
+          "token": "Token (opcional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar con PiPup en esa dirección."
+    },
+    "abort": {
+      "already_configured": "Esta TV PiPup ya está configurada."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Conectividad",
+        "state_attributes": {
+          "version": {
+            "name": "Versión de la aplicación"
+          },
+          "active": {
+            "name": "Ventana emergente activa"
+          },
+          "count": {
+            "name": "Número de ventanas emergentes"
+          },
+          "auth_enabled": {
+            "name": "Autenticación activada"
+          },
+          "push": {
+            "name": "Actualizaciones push"
+          }
+        }
+      },
+      "screen": {
+        "name": "Pantalla",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Salvapantallas"
+          }
+        }
+      },
+      "popup": {
+        "name": "Ventana emergente en pantalla",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "ID de las ventanas emergentes"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Permiso de superposición"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Ventanas emergentes en pantalla",
+        "state_attributes": {
+          "popups": {
+            "name": "Ventanas emergentes"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Última ventana emergente",
+        "state_attributes": {
+          "position": {
+            "name": "Posición"
+          },
+          "media": {
+            "name": "Contenido multimedia"
+          },
+          "duration": {
+            "name": "Duración"
+          },
+          "buttons": {
+            "name": "Botones"
+          },
+          "tts": {
+            "name": "Texto a voz"
+          },
+          "sound": {
+            "name": "Sonido"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Encender la pantalla"
+      },
+      "dismiss": {
+        "name": "Cerrar ventanas emergentes"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Enviar notificación",
+      "description": "Muestra una notificación emergente enriquecida en una TV PiPup.",
+      "fields": {
+        "title": {
+          "name": "Título",
+          "description": "Texto del título (se oculta si está vacío)."
+        },
+        "message": {
+          "name": "Mensaje",
+          "description": "Texto del mensaje (se oculta si está vacío)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "ID fijo de la ventana emergente. Si vuelves a enviar con el mismo ID, la ventana se actualiza en su sitio (una transmisión en directo sigue reproduciéndose); también es el ID al que apunta la cancelación."
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "Segundos hasta que la notificación se cierra sola. Con 0 permanece en pantalla hasta que se cierra."
+        },
+        "position": {
+          "name": "Posición",
+          "description": "Dónde aparece la notificación en la pantalla. Las posiciones 5–8 requieren PiPup 0.4.0 o posterior."
+        },
+        "tts": {
+          "name": "Texto a voz",
+          "description": "Texto que se leerá en voz alta en la TV."
+        },
+        "sound": {
+          "name": "Sonido",
+          "description": "\"default\" para el sonido integrado, o la URL de un sonido que se reproducirá una vez."
+        },
+        "image_uri": {
+          "name": "URL de la imagen",
+          "description": "Imagen que se mostrará (URL o URI de datos en base64). Los GIF animados se animan."
+        },
+        "video_uri": {
+          "name": "URL del vídeo / transmisión",
+          "description": "Archivo de vídeo o transmisión HLS/RTSP en directo que se reproducirá."
+        },
+        "web_uri": {
+          "name": "URL de la página web",
+          "description": "Página web que se incrustará."
+        },
+        "media_width": {
+          "name": "Ancho del contenido",
+          "description": "Ancho del contenido multimedia en píxeles."
+        },
+        "web_height": {
+          "name": "Alto de la página web",
+          "description": "Nombre antiguo de Alto del contenido; sigue funcionando para páginas web."
+        },
+        "background_color": {
+          "name": "Color de fondo",
+          "description": "Color de fondo de la tarjeta, en formato [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Color del título",
+          "description": "Color del título, en formato [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Tamaño del título",
+          "description": "Tamaño del texto del título."
+        },
+        "message_color": {
+          "name": "Color del mensaje",
+          "description": "Color del texto del mensaje, en formato [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Tamaño del mensaje",
+          "description": "Tamaño del texto del mensaje."
+        },
+        "corner_radius": {
+          "name": "Radio de las esquinas",
+          "description": "Redondea las esquinas de la tarjeta (px)."
+        },
+        "border_color": {
+          "name": "Color del borde",
+          "description": "Color del borde, en formato [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Grosor del borde",
+          "description": "Grosor del borde en px (requiere un color de borde)."
+        },
+        "urgency": {
+          "name": "Urgencia",
+          "description": "Información (info), Advertencia (warning) o Crítica (critical): un borde predefinido azul, naranja o rojo."
+        },
+        "muted": {
+          "name": "Silenciado",
+          "description": "Reproduce vídeo, web, WHEP o cuadrícula sin audio, para que la ventana emergente nunca tome el foco de audio. WHEP y las cuadrículas se silencian salvo que se desactive la opción."
+        },
+        "buttons": {
+          "name": "Botones",
+          "description": "Hasta 3 botones manejables con el mando a distancia, cada uno con un ID y una etiqueta. Al pulsar uno se lanza un evento pipup_button y se cierra la ventana emergente."
+        },
+        "button_color": {
+          "name": "Color de los botones",
+          "description": "Color de fondo de los botones, en formato [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Color del texto de los botones",
+          "description": "Color de la etiqueta de los botones, en formato [AA]RRGGBB; el contraste es automático si se omite."
+        },
+        "icon_uri": {
+          "name": "URI del icono",
+          "description": "Icono pequeño que se muestra antes del texto (URL o URI de datos en base64)."
+        },
+        "show_progress": {
+          "name": "Mostrar barra de progreso",
+          "description": "Muestra una barra de cuenta atrás que se vacía durante la duración."
+        },
+        "replace": {
+          "name": "Reemplazar",
+          "description": "Borra antes las demás ventanas emergentes en lugar de apilarlas."
+        },
+        "callback": {
+          "name": "URL de callback",
+          "description": "URL que recibe las peticiones POST de mostrado, cierre y pulsación de botones. Déjala vacía si usas botones: Home Assistant lo configura y lanza un evento pipup_button."
+        },
+        "media_position": {
+          "name": "Posición del contenido",
+          "description": "Dónde se coloca el contenido respecto al texto: arriba, abajo, izquierda o derecha."
+        },
+        "title_alignment": {
+          "name": "Alineación del título",
+          "description": "Alinea el título a la izquierda, al centro o a la derecha."
+        },
+        "message_alignment": {
+          "name": "Alineación del mensaje",
+          "description": "Alinea el mensaje a la izquierda, al centro o a la derecha."
+        },
+        "animation_type": {
+          "name": "Animación",
+          "description": "Animación de entrada y salida: ninguna, fundido, deslizamiento o zoom."
+        },
+        "animation_duration": {
+          "name": "Duración de la animación",
+          "description": "Duración de la animación en milisegundos."
+        },
+        "animation_exit": {
+          "name": "Animar al cerrar",
+          "description": "Reproduce también la animación cuando se cierra la notificación."
+        },
+        "fullscreen": {
+          "name": "Pantalla completa",
+          "description": "Llena la pantalla con la ventana emergente (contenido ajustado a la pantalla). Requiere PiPup 0.5.0."
+        },
+        "opacity": {
+          "name": "Opacidad",
+          "description": "Opacidad de la ventana emergente, de 0 a 1, para que se vea la TV en directo."
+        },
+        "camera_entity": {
+          "name": "Cámara",
+          "description": "Una cámara de Home Assistant que se mostrará. Home Assistant entrega a la TV un enlace firmado a su propio proxy de cámara (o a la transmisión HLS, o a una instantánea subida), así que la TV nunca necesita la dirección ni la contraseña de la cámara. Una instantánea sirve de imagen previa mientras arranca la vista en directo."
+        },
+        "camera_mode": {
+          "name": "Modo de cámara",
+          "description": "En directo MJPEG (mjpeg, predeterminado): mediante el proxy de cámara de Home Assistant. Transmisión HLS (stream): mediante la integración stream, que debe estar configurada; unos segundos de retraso. Instantánea (snapshot): una imagen fija subida a la TV, sin botones."
+        },
+        "whep_uri": {
+          "name": "URL WHEP",
+          "description": "Transmisión WebRTC de un endpoint WHEP, como /api/webrtc?src=STREAM de go2rtc; mucho menos de un segundo de retraso respecto a la cámara. Requiere PiPup 0.4.0."
+        },
+        "grid": {
+          "name": "Cuadrícula de cámaras",
+          "description": "Hasta 9 transmisiones WHEP en cuadrícula: una lista de URL, o de elementos con uri, label y poster. Todas deben venir del mismo go2rtc. Requiere PiPup 0.5.0."
+        },
+        "poster_uri": {
+          "name": "URL de la imagen previa",
+          "description": "Imagen que se muestra mientras arranca un vídeo, una página web o una transmisión WHEP; se desvanece con el primer fotograma."
+        },
+        "poster_mode": {
+          "name": "Modo de la imagen previa",
+          "description": "Cómo rellena la imagen previa el área del contenido: Ajustar (fit), Rellenar (fill), Estirar (stretch) o Centrar (center). Si se define un modo, el área mantiene el tamaño pedido en lugar de adoptar la forma de la imagen. Requiere PiPup 0.5.0."
+        },
+        "media_height": {
+          "name": "Alto del contenido",
+          "description": "Alto de la página web, la transmisión WHEP o la cuadrícula, en píxeles."
+        },
+        "buffer_ms": {
+          "name": "Búfer",
+          "description": "Búfer de vídeo en milisegundos. 150–300 reduce el retraso de RTSP a 1–2 s aproximadamente; auméntalo si la transmisión se entrecorta. Requiere PiPup 0.5.0."
+        },
+        "decoder": {
+          "name": "Decodificador de vídeo",
+          "description": "Automático (auto), Hardware (hardware) o Software (software). El software ayuda a las TV cuyo decodificador de hardware está ocupado con la TV en directo. Requiere PiPup 0.5.0."
+        },
+        "grid_columns": {
+          "name": "Columnas de la cuadrícula",
+          "description": "Columnas de la cuadrícula de cámaras (por defecto: 2 hasta 4 cámaras, si no 3)."
+        },
+        "grid_labels": {
+          "name": "Etiquetas de la cuadrícula",
+          "description": "Muestra la etiqueta de cada cámara en la cuadrícula."
+        },
+        "tts_language": {
+          "name": "Idioma de la voz",
+          "description": "Idioma BCP-47 del texto hablado, p. ej. es-ES. Si falta, se usa el idioma de la TV."
+        },
+        "sound_volume": {
+          "name": "Volumen del sonido",
+          "description": "Volumen del sonido, de 0 a 1. Lo que reproduce la TV baja brevemente."
+        },
+        "dismiss_screensaver": {
+          "name": "Finalizar salvapantallas",
+          "description": "Finaliza el salvapantallas de la TV antes de mostrar la ventana emergente (activado por defecto)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Cerrar notificación",
+      "description": "Cierra una ventana emergente en una TV PiPup, o todas.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID de la ventana emergente que se cerrará. Déjalo vacío para cerrarlas todas."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Arriba a la derecha",
+        "1": "Arriba a la izquierda",
+        "2": "Abajo a la derecha",
+        "3": "Abajo a la izquierda",
+        "4": "Centro",
+        "5": "Arriba en el centro",
+        "6": "Abajo en el centro",
+        "7": "Centro a la izquierda",
+        "8": "Centro a la derecha"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Información",
+        "warning": "Advertencia",
+        "critical": "Crítica"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Arriba (encima del texto)",
+        "1": "Abajo (debajo del texto)",
+        "2": "A la izquierda del texto",
+        "3": "A la derecha del texto"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Izquierda",
+        "1": "Centro",
+        "2": "Derecha"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Izquierda",
+        "1": "Centro",
+        "2": "Derecha"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Ninguna",
+        "fade": "Fundido",
+        "slide": "Deslizamiento",
+        "scale": "Zoom"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "En directo (MJPEG)",
+        "stream": "En directo (transmisión HLS)",
+        "snapshot": "Instantánea"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Ajustar",
+        "fill": "Rellenar",
+        "stretch": "Estirar",
+        "center": "Centrar"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automático",
+        "hardware": "Hardware",
+        "software": "Software"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup en {name} no puede mostrar ventanas emergentes",
+      "description": "PiPup en **{name}** no tiene permiso para mostrarse sobre otras aplicaciones, así que no puede aparecer ninguna ventana emergente. Concédelo en la TV (Ajustes > Aplicaciones > PiPup > Mostrar sobre otras aplicaciones) o, desde un ordenador, con adb:\n\n`{command}`\n\nEste aviso desaparece solo cuando la TV informe del permiso."
+    }
+  }
+}

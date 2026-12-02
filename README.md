@@ -45,7 +45,10 @@ automatically**.
   a repair notice shows how to grant it again.
 - 🔐 **Token aware**: supply the device's auth token once and it is stored with the entry.
 - 📐 **Blueprints**: an info-card script, and "appliance done" (washer, dryer and so on).
-- 🌐 **Translated**: English and Brazilian Portuguese (pt-BR).
+- 🌐 **Translated** into 17 languages: English, Czech, Danish, Dutch, Finnish, French,
+  German, Greek, Hungarian, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil and
+  Portugal), Romanian, Spanish and Swedish. Brazilian Portuguese is by a native speaker;
+  the others are new and corrections are very welcome.
 
 ## Requirements
 

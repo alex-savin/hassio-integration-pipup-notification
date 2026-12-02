@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Adăugare TV PiPup",
+        "description": "Introduceți adresa Android TV-ului pe care rulează PiPup. Tokenul este necesar doar dacă ați activat autentificarea pe dispozitiv.",
+        "data": {
+          "host": "Gazdă",
+          "port": "Port",
+          "token": "Token (opțional)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Adăugare TV PiPup",
+        "description": "A fost descoperit un TV PiPup la {host}. Îl adăugați în Home Assistant? Introduceți un token doar dacă autentificarea este activată pe dispozitiv.",
+        "data": {
+          "token": "Token (opțional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nu s-a putut contacta PiPup la acea adresă."
+    },
+    "abort": {
+      "already_configured": "Acest TV PiPup este deja configurat."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Conectivitate",
+        "state_attributes": {
+          "version": {
+            "name": "Versiunea aplicației"
+          },
+          "active": {
+            "name": "Pop-up activ"
+          },
+          "count": {
+            "name": "Număr de pop-up-uri"
+          },
+          "auth_enabled": {
+            "name": "Autentificare activată"
+          },
+          "push": {
+            "name": "Actualizări push"
+          }
+        }
+      },
+      "screen": {
+        "name": "Ecran",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Economizor de ecran"
+          }
+        }
+      },
+      "popup": {
+        "name": "Pop-up pe ecran",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "ID-uri pop-up"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Permisiune de afișare"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Pop-up-uri pe ecran",
+        "state_attributes": {
+          "popups": {
+            "name": "Pop-up-uri"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Ultimul pop-up",
+        "state_attributes": {
+          "position": {
+            "name": "Poziție"
+          },
+          "media": {
+            "name": "Media"
+          },
+          "duration": {
+            "name": "Durată"
+          },
+          "buttons": {
+            "name": "Butoane"
+          },
+          "tts": {
+            "name": "Text în vorbire"
+          },
+          "sound": {
+            "name": "Sunet"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Pornește ecranul"
+      },
+      "dismiss": {
+        "name": "Închide pop-up-urile"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Trimite notificare",
+      "description": "Afișează o notificare pop-up avansată pe un TV cu PiPup.",
+      "fields": {
+        "title": {
+          "name": "Titlu",
+          "description": "Textul titlului (ascuns dacă este gol)."
+        },
+        "message": {
+          "name": "Mesaj",
+          "description": "Textul mesajului (ascuns dacă este gol)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "ID stabil al pop-up-ului. Retrimiterea cu același ID actualizează pop-up-ul pe loc (un flux live continuă să ruleze); este și ținta închiderii."
+        },
+        "duration": {
+          "name": "Durată",
+          "description": "Secundele după care notificarea se închide automat. 0 o menține pe ecran până este închisă."
+        },
+        "position": {
+          "name": "Poziție",
+          "description": "Locul din ecran în care apare notificarea. Pozițiile 5–8 necesită PiPup 0.4.0 sau mai nou."
+        },
+        "tts": {
+          "name": "Text în vorbire",
+          "description": "Text de rostit cu voce tare pe TV."
+        },
+        "sound": {
+          "name": "Sunet",
+          "description": "„default” pentru sunetul integrat sau URL-ul unui sunet de redat o dată."
+        },
+        "image_uri": {
+          "name": "URL imagine",
+          "description": "Imaginea de afișat (URL sau URI de date base64). GIF-urile animate rulează animat."
+        },
+        "video_uri": {
+          "name": "URL video / flux",
+          "description": "Fișier video sau flux HLS/RTSP live de redat."
+        },
+        "web_uri": {
+          "name": "URL pagină web",
+          "description": "Pagina web de încorporat."
+        },
+        "media_width": {
+          "name": "Lățime media",
+          "description": "Lățimea conținutului media, în pixeli."
+        },
+        "web_height": {
+          "name": "Înălțime pagină web",
+          "description": "Denumire veche pentru Înălțime media; funcționează în continuare pentru paginile web."
+        },
+        "background_color": {
+          "name": "Culoare de fundal",
+          "description": "Culoarea de fundal a cardului, în format [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Culoare titlu",
+          "description": "Culoarea titlului, în format [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Dimensiune titlu",
+          "description": "Dimensiunea textului titlului."
+        },
+        "message_color": {
+          "name": "Culoare mesaj",
+          "description": "Culoarea textului mesajului, în format [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Dimensiune mesaj",
+          "description": "Dimensiunea textului mesajului."
+        },
+        "corner_radius": {
+          "name": "Raza colțurilor",
+          "description": "Rotunjește colțurile cardului (în pixeli)."
+        },
+        "border_color": {
+          "name": "Culoare chenar",
+          "description": "Culoarea chenarului, în format [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Grosime chenar",
+          "description": "Grosimea chenarului în pixeli (necesită o culoare de chenar)."
+        },
+        "urgency": {
+          "name": "Urgență",
+          "description": "Informare (info), Avertisment (warning) sau Critic (critical): chenar presetat albastru, portocaliu sau roșu."
+        },
+        "muted": {
+          "name": "Fără sunet",
+          "description": "Redă video, pagini web, WHEP sau grila fără sunet, astfel încât pop-up-ul să nu preia niciodată focalizarea audio. WHEP și grilele rămân fără sunet, cu excepția cazului în care se setează false."
+        },
+        "buttons": {
+          "name": "Butoane",
+          "description": "Până la 3 butoane care pot fi acționate de la telecomandă, fiecare cu un ID și o etichetă. Apăsarea unuia declanșează evenimentul pipup_button și închide pop-up-ul."
+        },
+        "button_color": {
+          "name": "Culoare butoane",
+          "description": "Culoarea de fundal a butoanelor, în format [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Culoare text butoane",
+          "description": "Culoarea etichetei butoanelor, în format [AA]RRGGBB; dacă lipsește, contrastul se ajustează automat."
+        },
+        "icon_uri": {
+          "name": "URI pictogramă",
+          "description": "Pictogramă mică afișată la început (URL sau URI de date base64)."
+        },
+        "show_progress": {
+          "name": "Afișare bară de progres",
+          "description": "Afișează o bară de numărătoare inversă care se golește pe durata notificării."
+        },
+        "replace": {
+          "name": "Înlocuire",
+          "description": "Închide mai întâi celelalte pop-up-uri, în loc să le afișeze împreună."
+        },
+        "callback": {
+          "name": "URL de callback",
+          "description": "URL care primește cererile POST pentru afișare, închidere și butoane. Lăsați gol când folosiți butoane: Home Assistant configurează automat acest lucru și declanșează evenimentul pipup_button."
+        },
+        "media_position": {
+          "name": "Poziție media",
+          "description": "Locul conținutului media față de text: sus, jos, stânga sau dreapta."
+        },
+        "title_alignment": {
+          "name": "Aliniere titlu",
+          "description": "Aliniază titlul la stânga, la centru sau la dreapta."
+        },
+        "message_alignment": {
+          "name": "Aliniere mesaj",
+          "description": "Aliniază mesajul la stânga, la centru sau la dreapta."
+        },
+        "animation_type": {
+          "name": "Animație",
+          "description": "Animație de intrare și ieșire: niciuna (none), estompare (fade), glisare (slide) sau scalare (scale)."
+        },
+        "animation_duration": {
+          "name": "Durata animației",
+          "description": "Durata animației în milisecunde."
+        },
+        "animation_exit": {
+          "name": "Animație la închidere",
+          "description": "Rulează animația și atunci când notificarea este închisă."
+        },
+        "fullscreen": {
+          "name": "Ecran complet",
+          "description": "Umple ecranul cu pop-up-ul (conținutul media se scalează pentru a încăpea). Necesită PiPup 0.5.0."
+        },
+        "opacity": {
+          "name": "Opacitate",
+          "description": "Opacitatea pop-up-ului, de la 0 la 1, pentru ca TV-ul să se vadă prin el."
+        },
+        "camera_entity": {
+          "name": "Cameră",
+          "description": "O cameră Home Assistant de afișat. Home Assistant oferă TV-ului un link semnat către propriul proxy de cameră (sau flux HLS, sau un instantaneu încărcat), astfel încât TV-ul nu are niciodată nevoie de adresa sau parola camerei. Un instantaneu este folosit drept poster cât timp pornește imaginea live."
+        },
+        "camera_mode": {
+          "name": "Mod cameră",
+          "description": "Live MJPEG (mjpeg, implicit): prin proxy-ul de cameră Home Assistant. Flux HLS (stream): prin integrarea stream, care trebuie configurată; cu o întârziere de câteva secunde. Instantaneu (snapshot): o singură imagine încărcată pe TV, fără butoane."
+        },
+        "whep_uri": {
+          "name": "URL WHEP",
+          "description": "Flux WebRTC dintr-un endpoint WHEP, precum /api/webrtc?src=STREAM din go2rtc; cu mult sub o secundă întârziere față de cameră. Necesită PiPup 0.4.0."
+        },
+        "grid": {
+          "name": "Grilă de camere",
+          "description": "Până la 9 fluxuri WHEP afișate într-o grilă: o listă de URL-uri sau de elemente cu uri, label și poster. Toate trebuie să provină de la același go2rtc. Necesită PiPup 0.5.0."
+        },
+        "poster_uri": {
+          "name": "URL poster",
+          "description": "Imagine statică afișată cât timp pornește un video, o pagină web sau un flux WHEP; dispare treptat la primul cadru."
+        },
+        "poster_mode": {
+          "name": "Mod poster",
+          "description": "Cum umple posterul zona media: Potrivire (fit), Umplere (fill), Întindere (stretch) sau Centrare (center). Când este setat, zona își păstrează dimensiunea cerută în loc să preia forma posterului. Necesită PiPup 0.5.0."
+        },
+        "media_height": {
+          "name": "Înălțime media",
+          "description": "Înălțimea paginii web, a fluxului WHEP sau a grilei, în pixeli."
+        },
+        "buffer_ms": {
+          "name": "Buffer",
+          "description": "Buffer video în milisecunde. 150–300 reduce întârzierea RTSP la aproximativ 1–2 s; măriți valoarea dacă fluxul se blochează. Necesită PiPup 0.5.0."
+        },
+        "decoder": {
+          "name": "Decodor video",
+          "description": "Automat (auto), Hardware (hardware) sau Software (software). Software ajută televizoarele al căror decodor hardware este ocupat cu TV-ul live. Necesită PiPup 0.5.0."
+        },
+        "grid_columns": {
+          "name": "Coloane grilă",
+          "description": "Numărul de coloane din grila de camere (implicit: 2 pentru până la 4 camere, altfel 3)."
+        },
+        "grid_labels": {
+          "name": "Etichete grilă",
+          "description": "Afișează eticheta fiecărei camere în grilă."
+        },
+        "tts_language": {
+          "name": "Limba textului în vorbire",
+          "description": "Limba BCP-47 a textului rostit, de exemplu ro-RO. Dacă lipsește, se folosește limba TV-ului."
+        },
+        "sound_volume": {
+          "name": "Volum sunet",
+          "description": "Volumul sunetului, de la 0 la 1. Ce redă TV-ul se atenuează scurt."
+        },
+        "dismiss_screensaver": {
+          "name": "Oprire economizor de ecran",
+          "description": "Oprește economizorul de ecran al TV-ului înainte de a afișa pop-up-ul (implicit activat)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Închide notificarea",
+      "description": "Închide un pop-up de pe un TV cu PiPup sau pe toate.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID-ul pop-up-ului de închis. Lăsați gol pentru a le închide pe toate."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Dreapta sus",
+        "1": "Stânga sus",
+        "2": "Dreapta jos",
+        "3": "Stânga jos",
+        "4": "Centru",
+        "5": "Centru sus",
+        "6": "Centru jos",
+        "7": "Centru stânga",
+        "8": "Centru dreapta"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Informare",
+        "warning": "Avertisment",
+        "critical": "Critic"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Sus (deasupra textului)",
+        "1": "Jos (sub text)",
+        "2": "În stânga textului",
+        "3": "În dreapta textului"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Stânga",
+        "1": "Centru",
+        "2": "Dreapta"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Stânga",
+        "1": "Centru",
+        "2": "Dreapta"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Niciuna",
+        "fade": "Estompare",
+        "slide": "Glisare",
+        "scale": "Scalare"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Live (MJPEG)",
+        "stream": "Live (flux HLS)",
+        "snapshot": "Instantaneu"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Potrivire",
+        "fill": "Umplere",
+        "stretch": "Întindere",
+        "center": "Centrare"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automat",
+        "hardware": "Hardware",
+        "software": "Software"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup de pe {name} nu poate afișa pop-up-uri",
+      "description": "PiPup de pe **{name}** nu are permisiunea de a se afișa peste alte aplicații, deci nu poate apărea niciun pop-up. Acordați permisiunea pe TV (Setări > Aplicații > PiPup > Afișare peste alte aplicații) sau de pe un computer, cu adb:\n\n`{command}`\n\nAcest avertisment dispare singur de îndată ce TV-ul raportează permisiunea."
+    }
+  }
+}

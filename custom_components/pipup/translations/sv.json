@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Lägg till en PiPup-TV",
+        "description": "Ange adressen till den Android TV som kör PiPup. Token behövs bara om du har aktiverat autentisering på enheten.",
+        "data": {
+          "host": "Värd",
+          "port": "Port",
+          "token": "Token (valfri)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Lägg till en PiPup-TV",
+        "description": "En PiPup-TV hittades på {host}. Vill du lägga till den i Home Assistant? Ange en token bara om autentisering är aktiverad på enheten.",
+        "data": {
+          "token": "Token (valfri)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Det gick inte att nå PiPup på den adressen."
+    },
+    "abort": {
+      "already_configured": "Den här PiPup-TV:n är redan konfigurerad."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Anslutning",
+        "state_attributes": {
+          "version": {
+            "name": "Appversion"
+          },
+          "active": {
+            "name": "Popup aktiv"
+          },
+          "count": {
+            "name": "Antal popupfönster"
+          },
+          "auth_enabled": {
+            "name": "Autentisering aktiverad"
+          },
+          "push": {
+            "name": "Push-uppdateringar"
+          }
+        }
+      },
+      "screen": {
+        "name": "Skärm",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Skärmsläckare"
+          }
+        }
+      },
+      "popup": {
+        "name": "Popup på skärmen",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "Popup-ID:n"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Visningsbehörighet"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Popupfönster på skärmen",
+        "state_attributes": {
+          "popups": {
+            "name": "Popupfönster"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Senaste popup",
+        "state_attributes": {
+          "position": {
+            "name": "Placering"
+          },
+          "media": {
+            "name": "Media"
+          },
+          "duration": {
+            "name": "Varaktighet"
+          },
+          "buttons": {
+            "name": "Knappar"
+          },
+          "tts": {
+            "name": "Text-till-tal"
+          },
+          "sound": {
+            "name": "Ljud"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Väck skärmen"
+      },
+      "dismiss": {
+        "name": "Stäng popupfönster"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Skicka avisering",
+      "description": "Visa en avancerad popupavisering på en PiPup-TV.",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Titeltext (döljs om tom)."
+        },
+        "message": {
+          "name": "Meddelande",
+          "description": "Meddelandetext (döljs om tom)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "Fast popup-ID. Om du skickar igen med samma ID uppdateras popupen på plats (en direktsändning fortsätter spelas). Används även för att avbryta en popup."
+        },
+        "duration": {
+          "name": "Varaktighet",
+          "description": "Sekunder tills aviseringen stängs automatiskt. 0 låter den ligga kvar på skärmen tills den stängs."
+        },
+        "position": {
+          "name": "Placering",
+          "description": "Var på skärmen aviseringen visas. Placering 5–8 kräver PiPup 0.4.0 eller senare."
+        },
+        "tts": {
+          "name": "Text-till-tal",
+          "description": "Text som ska läsas upp på TV:n."
+        },
+        "sound": {
+          "name": "Ljud",
+          "description": "\"default\" för den inbyggda signalen, eller URL:en till ett ljud som spelas en gång."
+        },
+        "image_uri": {
+          "name": "Bild-URL",
+          "description": "Bild som ska visas (URL eller data-URI i base64). Animerade GIF-bilder animeras."
+        },
+        "video_uri": {
+          "name": "URL för video / ström",
+          "description": "Videofil eller direktsänd HLS/RTSP-ström att spela upp."
+        },
+        "web_uri": {
+          "name": "URL för webbsida",
+          "description": "Webbsida som ska bäddas in."
+        },
+        "media_width": {
+          "name": "Mediebredd",
+          "description": "Mediets bredd i pixlar."
+        },
+        "web_height": {
+          "name": "Webbsidans höjd",
+          "description": "Äldre namn för Mediehöjd; fungerar fortfarande för webbsidor."
+        },
+        "background_color": {
+          "name": "Bakgrundsfärg",
+          "description": "Kortets bakgrund, [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Titelfärg",
+          "description": "Färg på titeln, [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Titelstorlek",
+          "description": "Textstorlek för titeln."
+        },
+        "message_color": {
+          "name": "Meddelandefärg",
+          "description": "Färg på meddelandetexten, [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Meddelandestorlek",
+          "description": "Textstorlek för meddelandet."
+        },
+        "corner_radius": {
+          "name": "Hörnradie",
+          "description": "Rundar kortets hörn (px)."
+        },
+        "border_color": {
+          "name": "Kantfärg",
+          "description": "Färg på kanten, [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Kantbredd",
+          "description": "Kantens tjocklek i px (kräver en kantfärg)."
+        },
+        "urgency": {
+          "name": "Brådska",
+          "description": "Information (info), Varning (warning) eller Kritisk (critical): förinställd blå, orange eller röd kant."
+        },
+        "muted": {
+          "name": "Ljudlös",
+          "description": "Spelar upp video, webbsida, WHEP och rutnät utan ljud, så att popupen aldrig tar ljudfokus. WHEP och rutnät är ljudlösa om inte alternativet stängs av."
+        },
+        "buttons": {
+          "name": "Knappar",
+          "description": "Upp till 3 knappar som styrs med fjärrkontrollen, var och en med ett ID och en text. När du trycker på en knapp utlöses händelsen pipup_button och popupen stängs."
+        },
+        "button_color": {
+          "name": "Knappfärg",
+          "description": "Bakgrundsfärg för knapparna, [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Knapptextfärg",
+          "description": "Färg på knapptexten, [AA]RRGGBB. Kontrasten väljs automatiskt om den utelämnas."
+        },
+        "icon_uri": {
+          "name": "Ikon-URI",
+          "description": "Liten ikon före texten (URL eller data-URI i base64)."
+        },
+        "show_progress": {
+          "name": "Visa förloppsindikator",
+          "description": "Visa en nedräkningsstapel som töms under visningstiden."
+        },
+        "replace": {
+          "name": "Ersätt",
+          "description": "Rensa andra popupfönster först i stället för att stapla dem."
+        },
+        "callback": {
+          "name": "Callback-URL",
+          "description": "URL som tar emot POST-anrop när en popup visas, stängs eller en knapp trycks. Lämna tom när du använder knappar – Home Assistant ordnar det och utlöser händelsen pipup_button."
+        },
+        "media_position": {
+          "name": "Mediets placering",
+          "description": "Var mediet placeras i förhållande till texten: ovanför, under, till vänster eller till höger."
+        },
+        "title_alignment": {
+          "name": "Titeljustering",
+          "description": "Justera titeln till vänster, centrerad eller till höger."
+        },
+        "message_alignment": {
+          "name": "Meddelandejustering",
+          "description": "Justera meddelandet till vänster, centrerat eller till höger."
+        },
+        "animation_type": {
+          "name": "Animering",
+          "description": "Animering vid in- och utgång: ingen, toning, glidning eller skalning."
+        },
+        "animation_duration": {
+          "name": "Animeringens längd",
+          "description": "Animeringens längd i millisekunder."
+        },
+        "animation_exit": {
+          "name": "Animera vid stängning",
+          "description": "Spela även upp animeringen när aviseringen stängs."
+        },
+        "fullscreen": {
+          "name": "Helskärm",
+          "description": "Fyll skärmen med popupen (mediet anpassas efter skärmen). Kräver PiPup 0.5.0."
+        },
+        "opacity": {
+          "name": "Opacitet",
+          "description": "Popupens opacitet från 0 till 1, så att TV-bilden syns igenom."
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "En kamera i Home Assistant som ska visas. Home Assistant ger TV:n en signerad länk till sin egen kameraproxy (eller HLS-ström, eller en uppladdad ögonblicksbild), så TV:n behöver aldrig kamerans adress eller lösenord. En ögonblicksbild används som förhandsbild medan direktbilden startar."
+        },
+        "camera_mode": {
+          "name": "Kameraläge",
+          "description": "Direkt MJPEG (mjpeg, standard): från Home Assistants kameraproxy. HLS-ström (stream): via integrationen stream, som måste vara konfigurerad; några sekunders fördröjning. Ögonblicksbild (snapshot): en stillbild som skickas till TV:n, utan knappar."
+        },
+        "whep_uri": {
+          "name": "WHEP-URL",
+          "description": "WebRTC-ström från en WHEP-slutpunkt, till exempel go2rtc:s /api/webrtc?src=STREAM; klart under en sekunds fördröjning. Kräver PiPup 0.4.0."
+        },
+        "grid": {
+          "name": "Kamerarutnät",
+          "description": "Upp till 9 WHEP-strömmar i ett rutnät: en lista med URL:er, eller med objekt som har uri, label och poster. Alla måste komma från samma go2rtc. Kräver PiPup 0.5.0."
+        },
+        "poster_uri": {
+          "name": "URL för förhandsbild",
+          "description": "Stillbild som visas medan en video, webbsida eller WHEP-ström startar och som tonas ut vid första bildrutan."
+        },
+        "poster_mode": {
+          "name": "Läge för förhandsbild",
+          "description": "Hur förhandsbilden fyller mediaytan: Anpassa (fit), Fyll (fill), Sträck (stretch) eller Centrera (center). När ett läge är valt behåller ytan den begärda storleken i stället för att följa förhandsbildens form. Kräver PiPup 0.5.0."
+        },
+        "media_height": {
+          "name": "Mediehöjd",
+          "description": "Höjd på webb-, WHEP- eller rutnätsmedia i pixlar."
+        },
+        "buffer_ms": {
+          "name": "Buffert",
+          "description": "Videobuffert i millisekunder. 150–300 minskar RTSP-fördröjningen till cirka 1–2 s; öka värdet om strömmen hackar. Kräver PiPup 0.5.0."
+        },
+        "decoder": {
+          "name": "Videoavkodare",
+          "description": "Automatisk (auto), Hårdvara (hardware) eller Mjukvara (software). Mjukvara hjälper TV-apparater vars hårdvaruavkodare är upptagen med TV-sändningen. Kräver PiPup 0.5.0."
+        },
+        "grid_columns": {
+          "name": "Rutnätskolumner",
+          "description": "Antal kolumner i kamerarutnätet (standard: 2 upp till 4 kameror, annars 3)."
+        },
+        "grid_labels": {
+          "name": "Rutnätsetiketter",
+          "description": "Visa varje kameras etikett i rutnätet."
+        },
+        "tts_language": {
+          "name": "Språk för text-till-tal",
+          "description": "BCP-47-språk för den upplästa texten, t.ex. sv-SE. Använder TV:ns språk om det saknas."
+        },
+        "sound_volume": {
+          "name": "Ljudvolym",
+          "description": "Ljudets volym, 0 till 1. Det som spelas på TV:n sänks tillfälligt."
+        },
+        "dismiss_screensaver": {
+          "name": "Avsluta skärmsläckare",
+          "description": "Avsluta TV:ns skärmsläckare innan popupen visas (på som standard)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Stäng avisering",
+      "description": "Stäng en popup på en PiPup-TV, eller alla.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID för popupen som ska stängas. Lämna tomt för att stänga alla."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Uppe till höger",
+        "1": "Uppe till vänster",
+        "2": "Nere till höger",
+        "3": "Nere till vänster",
+        "4": "Mitten",
+        "5": "Uppe i mitten",
+        "6": "Nere i mitten",
+        "7": "Mitten till vänster",
+        "8": "Mitten till höger"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Information",
+        "warning": "Varning",
+        "critical": "Kritisk"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Överst (ovanför texten)",
+        "1": "Nederst (under texten)",
+        "2": "Till vänster om texten",
+        "3": "Till höger om texten"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Vänster",
+        "1": "Centrerad",
+        "2": "Höger"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Vänster",
+        "1": "Centrerad",
+        "2": "Höger"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Ingen",
+        "fade": "Toning",
+        "slide": "Glidning",
+        "scale": "Skalning"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Direkt (MJPEG)",
+        "stream": "Direkt (HLS-ström)",
+        "snapshot": "Ögonblicksbild"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Anpassa",
+        "fill": "Fyll",
+        "stretch": "Sträck",
+        "center": "Centrera"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automatisk",
+        "hardware": "Hårdvara",
+        "software": "Mjukvara"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup på {name} kan inte visa popupfönster",
+      "description": "PiPup på **{name}** har inte behörighet att visas över andra appar, så inga popupfönster kan visas. Ge behörigheten på TV:n (Inställningar > Appar > PiPup > Visa över andra appar) eller från en dator med adb:\n\n`{command}`\n\nDet här meddelandet försvinner av sig självt när TV:n rapporterar att behörigheten finns."
+    }
+  }
+}
