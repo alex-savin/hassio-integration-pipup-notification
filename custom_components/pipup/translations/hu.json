@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "PiPup TV hozzáadása",
+        "description": "Adja meg a PiPup alkalmazást futtató Android TV címét. A token csak akkor szükséges, ha az eszközön be van kapcsolva a hitelesítés.",
+        "data": {
+          "host": "Gazdagép",
+          "port": "Port",
+          "token": "Token (opcionális)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "PiPup TV hozzáadása",
+        "description": "Egy PiPup TV található a következő címen: {host}. Hozzáadja a Home Assistant rendszerhez? Tokent csak akkor adjon meg, ha az eszközön be van kapcsolva a hitelesítés.",
+        "data": {
+          "token": "Token (opcionális)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "A PiPup nem érhető el a megadott címen."
+    },
+    "abort": {
+      "already_configured": "Ez a PiPup TV már be van állítva."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Kapcsolat",
+        "state_attributes": {
+          "version": {
+            "name": "Alkalmazás verziója"
+          },
+          "active": {
+            "name": "Felugró ablak aktív"
+          },
+          "count": {
+            "name": "Felugró ablakok száma"
+          },
+          "auth_enabled": {
+            "name": "Hitelesítés engedélyezve"
+          },
+          "push": {
+            "name": "Push-frissítések"
+          }
+        }
+      },
+      "screen": {
+        "name": "Képernyő",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Képernyővédő"
+          }
+        }
+      },
+      "popup": {
+        "name": "Felugró ablak a képernyőn",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "Felugró ablakok azonosítói"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Fedvény engedélye"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Felugró ablakok a képernyőn",
+        "state_attributes": {
+          "popups": {
+            "name": "Felugró ablakok"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Utolsó felugró ablak",
+        "state_attributes": {
+          "position": {
+            "name": "Pozíció"
+          },
+          "media": {
+            "name": "Média"
+          },
+          "duration": {
+            "name": "Időtartam"
+          },
+          "buttons": {
+            "name": "Gombok"
+          },
+          "tts": {
+            "name": "Szövegfelolvasás"
+          },
+          "sound": {
+            "name": "Hang"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Képernyő felébresztése"
+      },
+      "dismiss": {
+        "name": "Felugró ablakok bezárása"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Értesítés küldése",
+      "description": "Részletes felugró értesítést jelenít meg egy PiPup TV-n.",
+      "fields": {
+        "title": {
+          "name": "Cím",
+          "description": "A cím szövege (üres esetén rejtett)."
+        },
+        "message": {
+          "name": "Üzenet",
+          "description": "Az üzenet szövege (üres esetén rejtett)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "A felugró ablak állandó azonosítója. Ugyanazzal az azonosítóval újraküldve az ablak a helyén frissül (az élő közvetítés tovább játszik). A visszavonás is ez alapján találja meg az ablakot."
+        },
+        "duration": {
+          "name": "Időtartam",
+          "description": "Hány másodperc után záródjon be magától az értesítés. A 0 a képernyőn tartja, amíg be nem zárja."
+        },
+        "position": {
+          "name": "Pozíció",
+          "description": "Az értesítés helye a képernyőn. Az 5–8. pozícióhoz PiPup 0.4.0 vagy újabb szükséges."
+        },
+        "tts": {
+          "name": "Szövegfelolvasás",
+          "description": "A TV-n hangosan felolvasandó szöveg."
+        },
+        "sound": {
+          "name": "Hang",
+          "description": "\"default\" a beépített csengőhanghoz, vagy egy egyszer lejátszandó hang URL-je."
+        },
+        "image_uri": {
+          "name": "Kép URL-je",
+          "description": "Megjelenítendő kép (URL vagy base64 data URI). Az animált GIF-ek mozognak."
+        },
+        "video_uri": {
+          "name": "Videó / közvetítés URL-je",
+          "description": "Lejátszandó videófájl vagy élő HLS/RTSP-közvetítés."
+        },
+        "web_uri": {
+          "name": "Weboldal URL-je",
+          "description": "Beágyazandó weboldal."
+        },
+        "media_width": {
+          "name": "Média szélessége",
+          "description": "A média szélessége képpontban."
+        },
+        "web_height": {
+          "name": "Weboldal magassága",
+          "description": "A Média magassága korábbi neve; weboldalaknál továbbra is működik."
+        },
+        "background_color": {
+          "name": "Háttérszín",
+          "description": "A kártya háttérszíne, [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Cím színe",
+          "description": "A cím színe, [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Cím mérete",
+          "description": "A címszöveg mérete."
+        },
+        "message_color": {
+          "name": "Üzenet színe",
+          "description": "Az üzenetszöveg színe, [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Üzenet mérete",
+          "description": "Az üzenetszöveg mérete."
+        },
+        "corner_radius": {
+          "name": "Sarokkerekítés",
+          "description": "A kártya sarkainak kerekítése (px)."
+        },
+        "border_color": {
+          "name": "Szegély színe",
+          "description": "A szegély színe, [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Szegély vastagsága",
+          "description": "A szegély vastagsága képpontban (szegélyszín szükséges)."
+        },
+        "urgency": {
+          "name": "Sürgősség",
+          "description": "Információ (info), Figyelmeztetés (warning) vagy Kritikus (critical): kék, narancssárga vagy piros szegély."
+        },
+        "muted": {
+          "name": "Némítva",
+          "description": "A videót, weboldalt, WHEP-közvetítést és rácsot hang nélkül játssza le, így az ablak soha nem veszi át a hangfókuszt. A WHEP és a rács némítva van, hacsak ki nem kapcsolja ezt az opciót."
+        },
+        "buttons": {
+          "name": "Gombok",
+          "description": "Legfeljebb 3 távirányítóval kezelhető gomb, mindegyik azonosítóval és felirattal. A gomb megnyomása pipup_button eseményt vált ki, és bezárja az ablakot."
+        },
+        "button_color": {
+          "name": "Gombok színe",
+          "description": "A gombok háttérszíne, [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Gombszöveg színe",
+          "description": "A gombfeliratok színe, [AA]RRGGBB; megadás nélkül automatikusan kontrasztos."
+        },
+        "icon_uri": {
+          "name": "Ikon URI-ja",
+          "description": "Kis ikon az elején (URL vagy base64 data URI)."
+        },
+        "show_progress": {
+          "name": "Folyamatjelző megjelenítése",
+          "description": "Visszaszámláló sáv, amely az időtartam alatt fogy."
+        },
+        "replace": {
+          "name": "Csere",
+          "description": "A többi felugró ablakot előbb bezárja, ahelyett hogy egymásra halmozná őket."
+        },
+        "callback": {
+          "name": "Visszahívási URL",
+          "description": "URL, amely a megjelenítés, bezárás és gombnyomás POST-kéréseit fogadja. Gombok használatakor hagyja üresen — a Home Assistant ezt maga beköti, és pipup_button eseményt vált ki."
+        },
+        "media_position": {
+          "name": "Média pozíciója",
+          "description": "A média helye a szöveghez képest: fent, lent, balra vagy jobbra."
+        },
+        "title_alignment": {
+          "name": "Cím igazítása",
+          "description": "A cím igazítása balra, középre vagy jobbra."
+        },
+        "message_alignment": {
+          "name": "Üzenet igazítása",
+          "description": "Az üzenet igazítása balra, középre vagy jobbra."
+        },
+        "animation_type": {
+          "name": "Animáció",
+          "description": "Megjelenési és eltűnési animáció: nincs, áttűnés, csúszás vagy skálázás."
+        },
+        "animation_duration": {
+          "name": "Animáció időtartama",
+          "description": "Az animáció hossza ezredmásodpercben."
+        },
+        "animation_exit": {
+          "name": "Animáció bezáráskor",
+          "description": "Az animációt az értesítés bezárásakor is lejátssza."
+        },
+        "fullscreen": {
+          "name": "Teljes képernyő",
+          "description": "Az ablak kitölti a képernyőt (a média a képernyőhöz igazodik). PiPup 0.5.0 szükséges."
+        },
+        "opacity": {
+          "name": "Átlátszatlanság",
+          "description": "Az ablak átlátszatlansága 0-tól 1-ig, hogy az élő TV-kép átlátszódjon."
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "A megjelenítendő Home Assistant-kamera. A Home Assistant aláírt hivatkozást ad a TV-nek a saját kameraproxijához (vagy HLS-folyamához, vagy feltöltött pillanatképhez), így a TV-nek soha nincs szüksége a kamera címére vagy jelszavára. A pillanatkép előnézeti képként szolgál az élő kép indulásáig."
+        },
+        "camera_mode": {
+          "name": "Kameramód",
+          "description": "Élő MJPEG (mjpeg, alapértelmezett): a Home Assistant kameraproxijából. HLS-folyam (stream): a stream integrációból (be kell állítani; néhány másodperc késéssel). Pillanatkép (snapshot): egy állókép, amely feltöltődik a TV-re (gombok nélkül)."
+        },
+        "whep_uri": {
+          "name": "WHEP URL-je",
+          "description": "WebRTC-folyam WHEP végpontról, például a go2rtc /api/webrtc?src=STREAM címéről; egy másodpercnél jóval kisebb késéssel. PiPup 0.4.0 szükséges."
+        },
+        "grid": {
+          "name": "Kamerarács",
+          "description": "Legfeljebb 9 WHEP-folyam rácsban: URL-ek listája, vagy uri, label és poster mezős elemeké. Mindnek ugyanabból a go2rtc-ből kell származnia. PiPup 0.5.0 szükséges."
+        },
+        "poster_uri": {
+          "name": "Előnézeti kép URL-je",
+          "description": "Állókép, amely a videó, weboldal vagy WHEP-folyam indulása alatt látszik, és az első képkockánál elhalványul."
+        },
+        "poster_mode": {
+          "name": "Előnézeti kép módja",
+          "description": "Hogyan tölti ki az előnézeti kép a médiaterületet: Igazítás (fit), Kitöltés (fill), Nyújtás (stretch) vagy Középre (center). Megadva a terület megtartja a kért méretét, nem veszi fel a kép alakját. PiPup 0.5.0 szükséges."
+        },
+        "media_height": {
+          "name": "Média magassága",
+          "description": "A weboldal, WHEP-folyam vagy rács magassága képpontban."
+        },
+        "buffer_ms": {
+          "name": "Puffer",
+          "description": "Videópuffer ezredmásodpercben. 150–300 az RTSP késését kb. 1–2 másodpercre csökkenti; ha a kép akadozik, növelje. PiPup 0.5.0 szükséges."
+        },
+        "decoder": {
+          "name": "Videódekóder",
+          "description": "Automatikus (auto), Hardveres (hardware) vagy Szoftveres (software). A szoftveres azoknak a TV-knek segít, amelyek hardveres dekóderét az élő TV leköti. PiPup 0.5.0 szükséges."
+        },
+        "grid_columns": {
+          "name": "Rács oszlopai",
+          "description": "A kamerarács oszlopainak száma (alapértelmezés: 2 legfeljebb 4 kameránál, egyébként 3)."
+        },
+        "grid_labels": {
+          "name": "Rács feliratai",
+          "description": "Megjeleníti az egyes kamerák feliratát a rácsban."
+        },
+        "tts_language": {
+          "name": "Felolvasás nyelve",
+          "description": "A felolvasott szöveg BCP-47 nyelve, pl. hu-HU. Ha hiányzik, a TV nyelve érvényes."
+        },
+        "sound_volume": {
+          "name": "Hangerő",
+          "description": "Hangerő, 0-tól 1-ig. Ami éppen szól a TV-n, rövid időre halkul."
+        },
+        "dismiss_screensaver": {
+          "name": "Képernyővédő leállítása",
+          "description": "Az ablak megjelenítése előtt leállítja a TV képernyővédőjét (alapértelmezés szerint be van kapcsolva)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Értesítés bezárása",
+      "description": "Bezár egy felugró ablakot egy PiPup TV-n, vagy mindet.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "A bezárandó felugró ablak azonosítója. Hagyja üresen az összes bezárásához."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Jobbra fent",
+        "1": "Balra fent",
+        "2": "Jobbra lent",
+        "3": "Balra lent",
+        "4": "Középen",
+        "5": "Fent középen",
+        "6": "Lent középen",
+        "7": "Balra középen",
+        "8": "Jobbra középen"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Információ",
+        "warning": "Figyelmeztetés",
+        "critical": "Kritikus"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Fent (a szöveg felett)",
+        "1": "Lent (a szöveg alatt)",
+        "2": "A szövegtől balra",
+        "3": "A szövegtől jobbra"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Balra",
+        "1": "Középre",
+        "2": "Jobbra"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Balra",
+        "1": "Középre",
+        "2": "Jobbra"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Nincs",
+        "fade": "Áttűnés",
+        "slide": "Csúszás",
+        "scale": "Skálázás"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Élő (MJPEG)",
+        "stream": "Élő (HLS-folyam)",
+        "snapshot": "Pillanatkép"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Igazítás",
+        "fill": "Kitöltés",
+        "stretch": "Nyújtás",
+        "center": "Középre"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automatikus",
+        "hardware": "Hardveres",
+        "software": "Szoftveres"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "A PiPup nem tud felugró ablakokat megjeleníteni itt: {name}",
+      "description": "A **{name}** eszközön futó PiPup nem jeleníthet meg tartalmat más alkalmazások felett, ezért nem jelenhet meg felugró ablak. Adja meg az engedélyt a TV-n (Beállítások > Alkalmazások > PiPup > Megjelenítés más alkalmazások felett), vagy számítógépről adb-vel:\n\n`{command}`\n\nEz a figyelmeztetés magától eltűnik, amint a TV jelzi az engedélyt."
+    }
+  }
+}

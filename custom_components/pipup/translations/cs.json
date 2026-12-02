@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Přidat televizi s PiPup",
+        "description": "Zadejte adresu televize s Android TV, na které běží PiPup. Token je potřeba, jen pokud je na zařízení zapnuto ověřování.",
+        "data": {
+          "host": "Hostitel",
+          "port": "Port",
+          "token": "Token (volitelné)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Přidat televizi s PiPup",
+        "description": "Na adrese {host} byla nalezena televize s PiPup. Přidat ji do Home Assistant? Token zadejte, jen pokud je na zařízení zapnuto ověřování.",
+        "data": {
+          "token": "Token (volitelné)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Na této adrese se nepodařilo připojit k PiPup."
+    },
+    "abort": {
+      "already_configured": "Tato televize s PiPup je již nastavena."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Připojení",
+        "state_attributes": {
+          "version": {
+            "name": "Verze aplikace"
+          },
+          "active": {
+            "name": "Vyskakovací okno aktivní"
+          },
+          "count": {
+            "name": "Počet vyskakovacích oken"
+          },
+          "auth_enabled": {
+            "name": "Ověřování zapnuto"
+          },
+          "push": {
+            "name": "Push aktualizace"
+          }
+        }
+      },
+      "screen": {
+        "name": "Obrazovka",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Spořič obrazovky"
+          }
+        }
+      },
+      "popup": {
+        "name": "Vyskakovací okno na obrazovce",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "ID vyskakovacích oken"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Oprávnění k překrývání"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Vyskakovací okna na obrazovce",
+        "state_attributes": {
+          "popups": {
+            "name": "Vyskakovací okna"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Poslední vyskakovací okno",
+        "state_attributes": {
+          "position": {
+            "name": "Pozice"
+          },
+          "media": {
+            "name": "Média"
+          },
+          "duration": {
+            "name": "Doba trvání"
+          },
+          "buttons": {
+            "name": "Tlačítka"
+          },
+          "tts": {
+            "name": "Převod textu na řeč"
+          },
+          "sound": {
+            "name": "Zvuk"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Probudit obrazovku"
+      },
+      "dismiss": {
+        "name": "Zavřít vyskakovací okna"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Odeslat oznámení",
+      "description": "Zobrazí na televizi s PiPup rozšířené vyskakovací oznámení.",
+      "fields": {
+        "title": {
+          "name": "Nadpis",
+          "description": "Text nadpisu (při prázdné hodnotě se skryje)."
+        },
+        "message": {
+          "name": "Zpráva",
+          "description": "Text zprávy (při prázdné hodnotě se skryje)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "Pevné ID okna. Opětovné odeslání se stejným ID okno aktualizuje na místě (živé vysílání se přehrává dál). Podle něj se okno také ruší."
+        },
+        "duration": {
+          "name": "Doba trvání",
+          "description": "Počet sekund, po kterých se oznámení samo zavře. Při 0 zůstane na obrazovce, dokud ho nezavřete."
+        },
+        "position": {
+          "name": "Pozice",
+          "description": "Kde na obrazovce se oznámení zobrazí. Pozice 5–8 vyžadují PiPup 0.4.0 nebo novější."
+        },
+        "tts": {
+          "name": "Převod textu na řeč",
+          "description": "Text, který se na televizi přečte nahlas."
+        },
+        "sound": {
+          "name": "Zvuk",
+          "description": "\"default\" pro vestavěný zvuk, nebo URL zvuku, který se jednou přehraje."
+        },
+        "image_uri": {
+          "name": "URL obrázku",
+          "description": "Obrázek k zobrazení (URL nebo data URI v base64). Animované GIFy se přehrávají."
+        },
+        "video_uri": {
+          "name": "URL videa / streamu",
+          "description": "Videosoubor nebo živý stream HLS/RTSP k přehrání."
+        },
+        "web_uri": {
+          "name": "URL webové stránky",
+          "description": "Webová stránka k vložení."
+        },
+        "media_width": {
+          "name": "Šířka médií",
+          "description": "Šířka médií v pixelech."
+        },
+        "web_height": {
+          "name": "Výška webové stránky",
+          "description": "Starší název pro Výška médií; u webových stránek stále funguje."
+        },
+        "background_color": {
+          "name": "Barva pozadí",
+          "description": "Barva pozadí karty, [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Barva nadpisu",
+          "description": "Barva nadpisu, [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Velikost nadpisu",
+          "description": "Velikost textu nadpisu."
+        },
+        "message_color": {
+          "name": "Barva zprávy",
+          "description": "Barva textu zprávy, [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Velikost zprávy",
+          "description": "Velikost textu zprávy."
+        },
+        "corner_radius": {
+          "name": "Zaoblení rohů",
+          "description": "Zaoblí rohy karty (px)."
+        },
+        "border_color": {
+          "name": "Barva ohraničení",
+          "description": "Barva ohraničení, [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Šířka ohraničení",
+          "description": "Tloušťka ohraničení v px (vyžaduje barvu ohraničení)."
+        },
+        "urgency": {
+          "name": "Naléhavost",
+          "description": "Informace (info), Varování (warning) nebo Kritické (critical): modré, oranžové nebo červené ohraničení."
+        },
+        "muted": {
+          "name": "Ztlumit",
+          "description": "Přehraje video, web, WHEP a mřížku bez zvuku, aby okno nikdy nepřebíralo ovládání zvuku. WHEP a mřížky jsou ztlumené, pokud tuto možnost nevypnete."
+        },
+        "buttons": {
+          "name": "Tlačítka",
+          "description": "Až 3 tlačítka ovladatelná dálkovým ovladačem, každé s ID a popiskem. Stisknutí tlačítka spustí událost pipup_button a zavře okno."
+        },
+        "button_color": {
+          "name": "Barva tlačítek",
+          "description": "Barva pozadí tlačítek, [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Barva textu tlačítek",
+          "description": "Barva popisků tlačítek, [AA]RRGGBB; po vynechání se zvolí automaticky pro dobrý kontrast."
+        },
+        "icon_uri": {
+          "name": "URI ikony",
+          "description": "Malá ikona na začátku (URL nebo data URI v base64)."
+        },
+        "show_progress": {
+          "name": "Zobrazit ukazatel průběhu",
+          "description": "Zobrazí odpočítávací pruh, který se po dobu zobrazení zkracuje."
+        },
+        "replace": {
+          "name": "Nahradit",
+          "description": "Nejdřív zavře ostatní okna, místo aby je skládalo na sebe."
+        },
+        "callback": {
+          "name": "URL zpětného volání",
+          "description": "URL, na které se odesílají požadavky POST o zobrazení, zavření a stisku tlačítka. Při použití tlačítek nechte prázdné — Home Assistant to nastaví sám a spustí událost pipup_button."
+        },
+        "media_position": {
+          "name": "Pozice médií",
+          "description": "Kde jsou média vůči textu: nahoře, dole, vlevo nebo vpravo."
+        },
+        "title_alignment": {
+          "name": "Zarovnání nadpisu",
+          "description": "Zarovná nadpis doleva, na střed nebo doprava."
+        },
+        "message_alignment": {
+          "name": "Zarovnání zprávy",
+          "description": "Zarovná zprávu doleva, na střed nebo doprava."
+        },
+        "animation_type": {
+          "name": "Animace",
+          "description": "Animace zobrazení a zavření: žádná, prolnutí, posun nebo změna velikosti."
+        },
+        "animation_duration": {
+          "name": "Doba animace",
+          "description": "Délka animace v milisekundách."
+        },
+        "animation_exit": {
+          "name": "Animovat při zavření",
+          "description": "Animace se přehraje i při zavření oznámení."
+        },
+        "fullscreen": {
+          "name": "Celá obrazovka",
+          "description": "Okno vyplní celou obrazovku (média se přizpůsobí). Vyžaduje PiPup 0.5.0."
+        },
+        "opacity": {
+          "name": "Neprůhlednost",
+          "description": "Neprůhlednost okna od 0 do 1, aby bylo vidět živé vysílání televize."
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "Kamera z Home Assistant k zobrazení. Home Assistant předá televizi podepsaný odkaz na vlastní proxy kamery (nebo stream HLS, nebo nahraný snímek), takže televize nikdy nepotřebuje adresu ani heslo kamery. Snímek slouží jako náhledový obrázek, než se spustí živý obraz."
+        },
+        "camera_mode": {
+          "name": "Režim kamery",
+          "description": "Živě MJPEG (mjpeg, výchozí): přes proxy kamery Home Assistant. Stream HLS (stream): z integrace stream (musí být nastavena; zpoždění několik sekund). Snímek (snapshot): jeden obrázek nahraný do televize (bez tlačítek)."
+        },
+        "whep_uri": {
+          "name": "URL WHEP",
+          "description": "Stream WebRTC z koncového bodu WHEP, např. /api/webrtc?src=STREAM z go2rtc; zpoždění hluboko pod sekundu. Vyžaduje PiPup 0.4.0."
+        },
+        "grid": {
+          "name": "Mřížka kamer",
+          "description": "Až 9 streamů WHEP v mřížce: seznam URL nebo položek s uri, label a poster. Všechny musí pocházet ze stejného go2rtc. Vyžaduje PiPup 0.5.0."
+        },
+        "poster_uri": {
+          "name": "URL náhledového obrázku",
+          "description": "Obrázek zobrazený při spouštění videa, webové stránky nebo streamu WHEP; s prvním snímkem zmizí."
+        },
+        "poster_mode": {
+          "name": "Režim náhledového obrázku",
+          "description": "Jak náhledový obrázek vyplní oblast médií: Přizpůsobit (fit), Vyplnit (fill), Roztáhnout (stretch) nebo Na střed (center). Je-li nastaveno, oblast si zachová požadovanou velikost místo tvaru obrázku. Vyžaduje PiPup 0.5.0."
+        },
+        "media_height": {
+          "name": "Výška médií",
+          "description": "Výška webové stránky, streamu WHEP nebo mřížky v pixelech."
+        },
+        "buffer_ms": {
+          "name": "Vyrovnávací paměť",
+          "description": "Vyrovnávací paměť videa v milisekundách. 150–300 sníží zpoždění RTSP na zhruba 1–2 s; pokud se obraz sekne, zvyšte ji. Vyžaduje PiPup 0.5.0."
+        },
+        "decoder": {
+          "name": "Dekodér videa",
+          "description": "Automatický (auto), Hardwarový (hardware) nebo Softwarový (software). Softwarový pomáhá televizím, jejichž hardwarový dekodér je vytížený živým vysíláním. Vyžaduje PiPup 0.5.0."
+        },
+        "grid_columns": {
+          "name": "Sloupce mřížky",
+          "description": "Počet sloupců mřížky kamer (výchozí: 2 pro nejvýše 4 kamery, jinak 3)."
+        },
+        "grid_labels": {
+          "name": "Popisky mřížky",
+          "description": "Zobrazí v mřížce popisek každé kamery."
+        },
+        "tts_language": {
+          "name": "Jazyk řeči",
+          "description": "Jazyk BCP-47 mluveného textu, např. cs-CZ. Když chybí, použije se jazyk televize."
+        },
+        "sound_volume": {
+          "name": "Hlasitost zvuku",
+          "description": "Hlasitost zvuku, 0 až 1. To, co televize právě přehrává, se na chvíli ztlumí."
+        },
+        "dismiss_screensaver": {
+          "name": "Ukončit spořič obrazovky",
+          "description": "Před zobrazením okna ukončí spořič obrazovky televize (ve výchozím stavu zapnuto)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Zavřít oznámení",
+      "description": "Zavře vyskakovací okno na televizi s PiPup, nebo všechna.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID okna, které se má zavřít. Pro zavření všech nechte prázdné."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Vpravo nahoře",
+        "1": "Vlevo nahoře",
+        "2": "Vpravo dole",
+        "3": "Vlevo dole",
+        "4": "Na střed",
+        "5": "Nahoře na střed",
+        "6": "Dole na střed",
+        "7": "Vlevo na střed",
+        "8": "Vpravo na střed"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Informace",
+        "warning": "Varování",
+        "critical": "Kritické"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Nahoře (nad textem)",
+        "1": "Dole (pod textem)",
+        "2": "Vlevo od textu",
+        "3": "Vpravo od textu"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Doleva",
+        "1": "Na střed",
+        "2": "Doprava"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Doleva",
+        "1": "Na střed",
+        "2": "Doprava"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Žádná",
+        "fade": "Prolnutí",
+        "slide": "Posun",
+        "scale": "Změna velikosti"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Živě (MJPEG)",
+        "stream": "Živě (stream HLS)",
+        "snapshot": "Snímek"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Přizpůsobit",
+        "fill": "Vyplnit",
+        "stretch": "Roztáhnout",
+        "center": "Na střed"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automatický",
+        "hardware": "Hardwarový",
+        "software": "Softwarový"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup na {name} nemůže zobrazovat vyskakovací okna",
+      "description": "PiPup na **{name}** nemá oprávnění k zobrazení přes ostatní aplikace, takže se nemůže zobrazit žádné vyskakovací okno. Udělte ho na televizi (Nastavení > Aplikace > PiPup > Zobrazení přes ostatní aplikace) nebo z počítače pomocí adb:\n\n`{command}`\n\nToto upozornění zmizí samo, jakmile televize oprávnění nahlásí."
+    }
+  }
+}

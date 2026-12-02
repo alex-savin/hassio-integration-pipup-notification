@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Tilføj et PiPup-tv",
+        "description": "Angiv adressen på det Android TV, der kører PiPup. Tokenet er kun nødvendigt, hvis godkendelse er aktiveret på enheden.",
+        "data": {
+          "host": "Vært",
+          "port": "Port",
+          "token": "Token (valgfrit)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Tilføj et PiPup-tv",
+        "description": "Et PiPup-tv blev fundet på {host}. Vil du føje det til Home Assistant? Angiv kun et token, hvis godkendelse er aktiveret på enheden.",
+        "data": {
+          "token": "Token (valgfrit)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke få forbindelse til PiPup på den adresse."
+    },
+    "abort": {
+      "already_configured": "Dette PiPup-tv er allerede konfigureret."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Forbindelse",
+        "state_attributes": {
+          "version": {
+            "name": "App-version"
+          },
+          "active": {
+            "name": "Pop-up aktiv"
+          },
+          "count": {
+            "name": "Antal pop-ups"
+          },
+          "auth_enabled": {
+            "name": "Godkendelse aktiveret"
+          },
+          "push": {
+            "name": "Push-opdateringer"
+          }
+        }
+      },
+      "screen": {
+        "name": "Skærm",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Pauseskærm"
+          }
+        }
+      },
+      "popup": {
+        "name": "Pop-up på skærmen",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "Pop-up-id'er"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Overlay-tilladelse"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Pop-ups på skærmen",
+        "state_attributes": {
+          "popups": {
+            "name": "Pop-ups"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Seneste pop-up",
+        "state_attributes": {
+          "position": {
+            "name": "Position"
+          },
+          "media": {
+            "name": "Medier"
+          },
+          "duration": {
+            "name": "Varighed"
+          },
+          "buttons": {
+            "name": "Knapper"
+          },
+          "tts": {
+            "name": "Tekst-til-tale"
+          },
+          "sound": {
+            "name": "Lyd"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Væk skærmen"
+      },
+      "dismiss": {
+        "name": "Luk pop-ups"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Send notifikation",
+      "description": "Viser en avanceret pop-up-notifikation på et PiPup-tv.",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Titeltekst (skjult, hvis tom)."
+        },
+        "message": {
+          "name": "Besked",
+          "description": "Beskedtekst (skjult, hvis tom)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "Fast pop-up-id. Sendes den igen med samme id, opdateres pop-up'en på stedet (en livestream bliver ved med at afspille). Det er også det id, der bruges til at lukke den."
+        },
+        "duration": {
+          "name": "Varighed",
+          "description": "Sekunder, før notifikationen lukker automatisk. Ved 0 bliver den på skærmen, indtil den lukkes."
+        },
+        "position": {
+          "name": "Position",
+          "description": "Hvor på skærmen notifikationen vises. Position 5–8 kræver PiPup 0.4.0 eller nyere."
+        },
+        "tts": {
+          "name": "Tekst-til-tale",
+          "description": "Tekst, der læses højt på tv'et."
+        },
+        "sound": {
+          "name": "Lyd",
+          "description": "»default« for den indbyggede lyd, eller URL'en til en lyd, der afspilles én gang."
+        },
+        "image_uri": {
+          "name": "Billed-URL",
+          "description": "Billede, der skal vises (URL eller base64-data-URI). Animerede GIF'er afspilles animeret."
+        },
+        "video_uri": {
+          "name": "Video-/stream-URL",
+          "description": "Videofil eller live HLS-/RTSP-stream, der skal afspilles."
+        },
+        "web_uri": {
+          "name": "Webside-URL",
+          "description": "Webside, der skal indlejres."
+        },
+        "media_width": {
+          "name": "Mediebredde",
+          "description": "Mediets bredde i pixel."
+        },
+        "web_height": {
+          "name": "Websidehøjde",
+          "description": "Ældre navn for Mediehøjde; virker stadig for websider."
+        },
+        "background_color": {
+          "name": "Baggrundsfarve",
+          "description": "Kortets baggrund, [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Titelfarve",
+          "description": "Titlens farve, [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Titelstørrelse",
+          "description": "Titeltekstens størrelse."
+        },
+        "message_color": {
+          "name": "Beskedfarve",
+          "description": "Beskedtekstens farve, [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Beskedstørrelse",
+          "description": "Beskedtekstens størrelse."
+        },
+        "corner_radius": {
+          "name": "Hjørneradius",
+          "description": "Afrunder kortets hjørner (px)."
+        },
+        "border_color": {
+          "name": "Kantfarve",
+          "description": "Kantens farve, [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Kanttykkelse",
+          "description": "Kantens tykkelse i px (kræver en kantfarve)."
+        },
+        "urgency": {
+          "name": "Hastegrad",
+          "description": "Information (info), Advarsel (warning) eller Kritisk (critical): en blå, orange eller rød kant som forudindstilling."
+        },
+        "muted": {
+          "name": "Lydløs",
+          "description": "Afspiller video-, web-, WHEP- og gittermedier uden lyd, så pop-up'en aldrig overtager lydfokus. WHEP og gitre er lydløse, medmindre den er sat til false."
+        },
+        "buttons": {
+          "name": "Knapper",
+          "description": "Op til 3 knapper, der kan betjenes med fjernbetjeningen, hver med et id og en etiket. Et tryk på en knap udløser en pipup_button-hændelse og lukker pop-up'en."
+        },
+        "button_color": {
+          "name": "Knapfarve",
+          "description": "Knappernes baggrundsfarve, [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Knaptekstfarve",
+          "description": "Knappernes tekstfarve, [AA]RRGGBB; vælger automatisk en god kontrast, hvis den udelades."
+        },
+        "icon_uri": {
+          "name": "Ikon-URI",
+          "description": "Lille ikon foran teksten (URL eller base64-data-URI)."
+        },
+        "show_progress": {
+          "name": "Vis statuslinje",
+          "description": "Viser en nedtællingslinje, der tømmes i løbet af varigheden."
+        },
+        "replace": {
+          "name": "Erstat",
+          "description": "Rydder først andre pop-ups i stedet for at stable dem."
+        },
+        "callback": {
+          "name": "Callback-URL",
+          "description": "URL, der modtager POST-kald om vist, lukket og knap. Lad den stå tom, når du bruger knapper – Home Assistant sætter det automatisk op og udløser en pipup_button-hændelse."
+        },
+        "media_position": {
+          "name": "Medieplacering",
+          "description": "Hvor mediet sidder i forhold til teksten: øverst, nederst, til venstre eller til højre."
+        },
+        "title_alignment": {
+          "name": "Titeljustering",
+          "description": "Justerer titlen til venstre, centreret eller til højre."
+        },
+        "message_alignment": {
+          "name": "Beskedjustering",
+          "description": "Justerer beskeden til venstre, centreret eller til højre."
+        },
+        "animation_type": {
+          "name": "Animation",
+          "description": "Animation ved visning og lukning: ingen, tone, glid eller skalér."
+        },
+        "animation_duration": {
+          "name": "Animationsvarighed",
+          "description": "Animationens længde i millisekunder."
+        },
+        "animation_exit": {
+          "name": "Animér ved lukning",
+          "description": "Afspiller også animationen, når notifikationen lukkes."
+        },
+        "fullscreen": {
+          "name": "Fuld skærm",
+          "description": "Fylder skærmen med pop-up'en (medier skaleres, så de passer). Kræver PiPup 0.5.0."
+        },
+        "opacity": {
+          "name": "Opacitet",
+          "description": "Pop-up'ens opacitet fra 0 til 1, så live-tv skinner igennem."
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "Et Home Assistant-kamera, der skal vises. Home Assistant giver tv'et et signeret link til sin egen kameraproxy (eller HLS-stream eller et uploadet øjebliksbillede), så tv'et aldrig behøver kameraets adresse eller adgangskode. Et øjebliksbillede bruges som forhåndsbillede, mens live-visningen starter."
+        },
+        "camera_mode": {
+          "name": "Kameratilstand",
+          "description": "Live MJPEG (mjpeg, standard): via Home Assistants kameraproxy. HLS-stream (stream): via stream-integrationen, som skal være sat op; nogle sekunder bagud. Øjebliksbillede (snapshot): ét stillbillede, der uploades til tv'et, uden knapper."
+        },
+        "whep_uri": {
+          "name": "WHEP-URL",
+          "description": "WebRTC-stream fra et WHEP-endpoint som /api/webrtc?src=STREAM fra go2rtc; godt under et sekund bagud i forhold til kameraet. Kræver PiPup 0.4.0."
+        },
+        "grid": {
+          "name": "Kameragitter",
+          "description": "Op til 9 WHEP-streams vist som et gitter: en liste af URL'er eller af elementer med uri, label og poster. Alle skal komme fra den samme go2rtc. Kræver PiPup 0.5.0."
+        },
+        "poster_uri": {
+          "name": "Forhåndsbillede-URL",
+          "description": "Stillbillede, der vises, mens en video, webside eller WHEP-stream starter; toner ud ved det første billede."
+        },
+        "poster_mode": {
+          "name": "Forhåndsbillede-tilstand",
+          "description": "Hvordan forhåndsbilledet udfylder mediefeltet: Tilpas (fit), Udfyld (fill), Stræk (stretch) eller Centrer (center). Når den er sat, beholder feltet den ønskede størrelse i stedet for at antage forhåndsbilledets form. Kræver PiPup 0.5.0."
+        },
+        "media_height": {
+          "name": "Mediehøjde",
+          "description": "Højden på web-, WHEP- eller gittermedier i pixel."
+        },
+        "buffer_ms": {
+          "name": "Buffer",
+          "description": "Videobuffer i millisekunder. 150–300 skærer RTSP-forsinkelsen ned til ca. 1–2 s; hæv den, hvis streamen hakker. Kræver PiPup 0.5.0."
+        },
+        "decoder": {
+          "name": "Videodekoder",
+          "description": "Automatisk (auto), Hardware (hardware) eller Software (software). Software hjælper tv'er, hvor hardwaredekoderen er optaget af live-tv. Kræver PiPup 0.5.0."
+        },
+        "grid_columns": {
+          "name": "Gitterkolonner",
+          "description": "Kolonner i kameragitteret (standard: 2 op til 4 kameraer, ellers 3)."
+        },
+        "grid_labels": {
+          "name": "Gitteretiketter",
+          "description": "Viser hvert kameras etiket i gitteret."
+        },
+        "tts_language": {
+          "name": "Sprog til tekst-til-tale",
+          "description": "BCP-47-sprog til den oplæste tekst, f.eks. da-DK. Bruger tv'ets sprog, hvis det udelades."
+        },
+        "sound_volume": {
+          "name": "Lydstyrke",
+          "description": "Lydstyrken for notifikationslyden, 0 til 1. Det, tv'et afspiller, dæmpes et øjeblik."
+        },
+        "dismiss_screensaver": {
+          "name": "Afslut pauseskærm",
+          "description": "Afslutter tv'ets pauseskærm, før pop-up'en vises (slået til som standard)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Luk notifikation",
+      "description": "Lukker en pop-up på et PiPup-tv, eller dem alle.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Id på den pop-up, der skal lukkes. Lad stå tom for at lukke alle pop-ups."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Øverst til højre",
+        "1": "Øverst til venstre",
+        "2": "Nederst til højre",
+        "3": "Nederst til venstre",
+        "4": "Midten",
+        "5": "Øverst i midten",
+        "6": "Nederst i midten",
+        "7": "Midten til venstre",
+        "8": "Midten til højre"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Information",
+        "warning": "Advarsel",
+        "critical": "Kritisk"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Øverst (over teksten)",
+        "1": "Nederst (under teksten)",
+        "2": "Til venstre for teksten",
+        "3": "Til højre for teksten"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Venstre",
+        "1": "Centreret",
+        "2": "Højre"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Venstre",
+        "1": "Centreret",
+        "2": "Højre"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Ingen",
+        "fade": "Tone",
+        "slide": "Glid",
+        "scale": "Skalér"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Live (MJPEG)",
+        "stream": "Live (HLS-stream)",
+        "snapshot": "Øjebliksbillede"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Tilpas",
+        "fill": "Udfyld",
+        "stretch": "Stræk",
+        "center": "Centrer"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automatisk",
+        "hardware": "Hardware",
+        "software": "Software"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup på {name} kan ikke vise pop-ups",
+      "description": "PiPup på **{name}** har ikke tilladelse til at vise oven på andre apps, så ingen pop-ups kan vises. Giv tilladelsen på tv'et (Indstillinger > Apps > PiPup > Vis oven på andre apps) eller fra en computer med adb:\n\n`{command}`\n\nDenne advarsel forsvinder af sig selv, når tv'et rapporterer tilladelsen."
+    }
+  }
+}

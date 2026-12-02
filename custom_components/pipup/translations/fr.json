@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Ajouter une TV PiPup",
+        "description": "Saisissez l'adresse de l'Android TV qui exécute PiPup. Le jeton n'est nécessaire que si l'authentification est activée sur l'appareil.",
+        "data": {
+          "host": "Hôte",
+          "port": "Port",
+          "token": "Jeton (facultatif)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Ajouter une TV PiPup",
+        "description": "Une TV PiPup a été détectée à l'adresse {host}. L'ajouter à Home Assistant ? Ne saisissez un jeton que si l'authentification est activée sur l'appareil.",
+        "data": {
+          "token": "Jeton (facultatif)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre PiPup à cette adresse."
+    },
+    "abort": {
+      "already_configured": "Cette TV PiPup est déjà configurée."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Connectivité",
+        "state_attributes": {
+          "version": {
+            "name": "Version de l'application"
+          },
+          "active": {
+            "name": "Pop-up actif"
+          },
+          "count": {
+            "name": "Nombre de pop-ups"
+          },
+          "auth_enabled": {
+            "name": "Authentification activée"
+          },
+          "push": {
+            "name": "Mises à jour instantanées (push)"
+          }
+        }
+      },
+      "screen": {
+        "name": "Écran",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Économiseur d'écran"
+          }
+        }
+      },
+      "popup": {
+        "name": "Pop-up à l'écran",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "ID des pop-ups"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Autorisation de superposition"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Pop-ups à l'écran",
+        "state_attributes": {
+          "popups": {
+            "name": "Pop-ups"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Dernier pop-up",
+        "state_attributes": {
+          "position": {
+            "name": "Position"
+          },
+          "media": {
+            "name": "Média"
+          },
+          "duration": {
+            "name": "Durée"
+          },
+          "buttons": {
+            "name": "Boutons"
+          },
+          "tts": {
+            "name": "Synthèse vocale"
+          },
+          "sound": {
+            "name": "Son"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Réveiller l'écran"
+      },
+      "dismiss": {
+        "name": "Fermer les pop-ups"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Envoyer une notification",
+      "description": "Affiche une notification pop-up enrichie sur une TV PiPup.",
+      "fields": {
+        "title": {
+          "name": "Titre",
+          "description": "Texte du titre (masqué s'il est vide)."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Texte du message (masqué s'il est vide)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "ID fixe du pop-up. Renvoyer avec le même ID met à jour le pop-up sur place (un flux en direct continue de jouer) ; c'est aussi l'ID visé pour l'annulation."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "Secondes avant la fermeture automatique de la notification. 0 la laisse à l'écran jusqu'à sa fermeture."
+        },
+        "position": {
+          "name": "Position",
+          "description": "Où la notification s'affiche à l'écran. Les positions 5–8 nécessitent PiPup 0.4.0 ou plus récent."
+        },
+        "tts": {
+          "name": "Synthèse vocale",
+          "description": "Texte à lire à voix haute sur la TV."
+        },
+        "sound": {
+          "name": "Son",
+          "description": "\"default\" pour la sonnerie intégrée, ou l'URL d'un son à jouer une fois."
+        },
+        "image_uri": {
+          "name": "URL de l'image",
+          "description": "Image à afficher (URL ou URI de données en base64). Les GIF animés s'animent."
+        },
+        "video_uri": {
+          "name": "URL de la vidéo / du flux",
+          "description": "Fichier vidéo ou flux HLS/RTSP en direct à lire."
+        },
+        "web_uri": {
+          "name": "URL de la page web",
+          "description": "Page web à intégrer."
+        },
+        "media_width": {
+          "name": "Largeur du média",
+          "description": "Largeur du média en pixels."
+        },
+        "web_height": {
+          "name": "Hauteur de la page web",
+          "description": "Ancien nom de Hauteur du média ; fonctionne toujours pour les pages web."
+        },
+        "background_color": {
+          "name": "Couleur d'arrière-plan",
+          "description": "Couleur d'arrière-plan de la carte, au format [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Couleur du titre",
+          "description": "Couleur du titre, au format [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Taille du titre",
+          "description": "Taille du texte du titre."
+        },
+        "message_color": {
+          "name": "Couleur du message",
+          "description": "Couleur du texte du message, au format [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Taille du message",
+          "description": "Taille du texte du message."
+        },
+        "corner_radius": {
+          "name": "Arrondi des coins",
+          "description": "Arrondit les coins de la carte (px)."
+        },
+        "border_color": {
+          "name": "Couleur de la bordure",
+          "description": "Couleur de la bordure, au format [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Épaisseur de la bordure",
+          "description": "Épaisseur de la bordure en px (nécessite une couleur de bordure)."
+        },
+        "urgency": {
+          "name": "Urgence",
+          "description": "Information (info), Avertissement (warning) ou Critique (critical) : une bordure prédéfinie bleue, orange ou rouge."
+        },
+        "muted": {
+          "name": "Sans son",
+          "description": "Lit la vidéo, la page web, le flux WHEP ou la grille sans audio, pour que le pop-up ne prenne jamais le focus audio. WHEP et les grilles sont sans son, sauf si l'option est désactivée."
+        },
+        "buttons": {
+          "name": "Boutons",
+          "description": "Jusqu'à 3 boutons utilisables à la télécommande, chacun avec un ID et un libellé. Appuyer sur l'un d'eux déclenche un événement pipup_button et ferme le pop-up."
+        },
+        "button_color": {
+          "name": "Couleur des boutons",
+          "description": "Couleur d'arrière-plan des boutons, au format [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Couleur du texte des boutons",
+          "description": "Couleur du libellé des boutons, au format [AA]RRGGBB ; le contraste est ajusté automatiquement si elle est omise."
+        },
+        "icon_uri": {
+          "name": "URI de l'icône",
+          "description": "Petite icône affichée avant le texte (URL ou URI de données en base64)."
+        },
+        "show_progress": {
+          "name": "Afficher la barre de progression",
+          "description": "Affiche un compte à rebours sous forme de barre qui se vide pendant la durée."
+        },
+        "replace": {
+          "name": "Remplacer",
+          "description": "Efface d'abord les autres pop-ups au lieu de les empiler."
+        },
+        "callback": {
+          "name": "URL de rappel",
+          "description": "URL qui reçoit les requêtes POST d'affichage, de fermeture et d'appui sur un bouton. À laisser vide avec des boutons : Home Assistant s'en charge et déclenche un événement pipup_button."
+        },
+        "media_position": {
+          "name": "Position du média",
+          "description": "Position du média par rapport au texte : haut, bas, gauche ou droite."
+        },
+        "title_alignment": {
+          "name": "Alignement du titre",
+          "description": "Aligne le titre à gauche, au centre ou à droite."
+        },
+        "message_alignment": {
+          "name": "Alignement du message",
+          "description": "Aligne le message à gauche, au centre ou à droite."
+        },
+        "animation_type": {
+          "name": "Animation",
+          "description": "Animation d'entrée et de sortie : aucune, fondu, glissement ou zoom."
+        },
+        "animation_duration": {
+          "name": "Durée de l'animation",
+          "description": "Durée de l'animation en millisecondes."
+        },
+        "animation_exit": {
+          "name": "Animer à la fermeture",
+          "description": "Joue aussi l'animation quand la notification est fermée."
+        },
+        "fullscreen": {
+          "name": "Plein écran",
+          "description": "Remplit l'écran avec le pop-up (média ajusté à l'écran). Nécessite PiPup 0.5.0."
+        },
+        "opacity": {
+          "name": "Opacité",
+          "description": "Opacité du pop-up, de 0 à 1, pour laisser voir la TV en direct."
+        },
+        "camera_entity": {
+          "name": "Caméra",
+          "description": "Une caméra Home Assistant à afficher. Home Assistant donne à la TV un lien signé vers son propre proxy de caméra (ou flux HLS, ou instantané téléversé), si bien que la TV n'a jamais besoin de l'adresse ni du mot de passe de la caméra. Un instantané sert d'image d'aperçu pendant le démarrage de la vue en direct."
+        },
+        "camera_mode": {
+          "name": "Mode de la caméra",
+          "description": "Direct MJPEG (mjpeg, par défaut) : via le proxy de caméra de Home Assistant. Flux HLS (stream) : via l'intégration stream, qui doit être configurée ; quelques secondes de retard. Instantané (snapshot) : une image fixe envoyée à la TV, sans boutons."
+        },
+        "whep_uri": {
+          "name": "URL WHEP",
+          "description": "Flux WebRTC d'un point de terminaison WHEP, comme /api/webrtc?src=STREAM de go2rtc ; bien moins d'une seconde de retard sur la caméra. Nécessite PiPup 0.4.0."
+        },
+        "grid": {
+          "name": "Grille de caméras",
+          "description": "Jusqu'à 9 flux WHEP affichés en grille : une liste d'URL, ou d'éléments avec uri, label et poster. Tous doivent provenir du même go2rtc. Nécessite PiPup 0.5.0."
+        },
+        "poster_uri": {
+          "name": "URL de l'image d'aperçu",
+          "description": "Image affichée pendant le démarrage d'une vidéo, d'une page web ou d'un flux WHEP ; elle disparaît en fondu dès la première image."
+        },
+        "poster_mode": {
+          "name": "Mode de l'image d'aperçu",
+          "description": "Comment l'image d'aperçu remplit la zone du média : Ajuster (fit), Remplir (fill), Étirer (stretch) ou Centrer (center). Si un mode est défini, la zone garde la taille demandée au lieu d'épouser la forme de l'image. Nécessite PiPup 0.5.0."
+        },
+        "media_height": {
+          "name": "Hauteur du média",
+          "description": "Hauteur de la page web, du flux WHEP ou de la grille, en pixels."
+        },
+        "buffer_ms": {
+          "name": "Mémoire tampon",
+          "description": "Tampon vidéo en millisecondes. 150–300 ramène le retard RTSP à environ 1–2 s ; augmentez-le si le flux saccade. Nécessite PiPup 0.5.0."
+        },
+        "decoder": {
+          "name": "Décodeur vidéo",
+          "description": "Automatique (auto), Matériel (hardware) ou Logiciel (software). Le logiciel aide les TV dont le décodeur matériel est occupé par la TV en direct. Nécessite PiPup 0.5.0."
+        },
+        "grid_columns": {
+          "name": "Colonnes de la grille",
+          "description": "Nombre de colonnes de la grille de caméras (par défaut : 2 jusqu'à 4 caméras, sinon 3)."
+        },
+        "grid_labels": {
+          "name": "Libellés de la grille",
+          "description": "Affiche le libellé de chaque caméra dans la grille."
+        },
+        "tts_language": {
+          "name": "Langue de la synthèse vocale",
+          "description": "Langue BCP-47 du texte lu, par exemple fr-FR. À défaut, la langue de la TV est utilisée."
+        },
+        "sound_volume": {
+          "name": "Volume du son",
+          "description": "Volume du son, de 0 à 1. Ce que la TV diffuse baisse brièvement."
+        },
+        "dismiss_screensaver": {
+          "name": "Arrêter l'économiseur d'écran",
+          "description": "Arrête l'économiseur d'écran de la TV avant d'afficher le pop-up (activé par défaut)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Fermer la notification",
+      "description": "Ferme un pop-up sur une TV PiPup, ou tous.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID du pop-up à fermer. Laissez vide pour fermer tous les pop-ups."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "En haut à droite",
+        "1": "En haut à gauche",
+        "2": "En bas à droite",
+        "3": "En bas à gauche",
+        "4": "Centre",
+        "5": "En haut au centre",
+        "6": "En bas au centre",
+        "7": "Centre à gauche",
+        "8": "Centre à droite"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Information",
+        "warning": "Avertissement",
+        "critical": "Critique"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Haut (au-dessus du texte)",
+        "1": "Bas (sous le texte)",
+        "2": "À gauche du texte",
+        "3": "À droite du texte"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Gauche",
+        "1": "Centre",
+        "2": "Droite"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Gauche",
+        "1": "Centre",
+        "2": "Droite"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Aucune",
+        "fade": "Fondu",
+        "slide": "Glissement",
+        "scale": "Zoom"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Direct (MJPEG)",
+        "stream": "Direct (flux HLS)",
+        "snapshot": "Instantané"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Ajuster",
+        "fill": "Remplir",
+        "stretch": "Étirer",
+        "center": "Centrer"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automatique",
+        "hardware": "Matériel",
+        "software": "Logiciel"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup sur {name} ne peut pas afficher de pop-ups",
+      "description": "PiPup sur **{name}** n'est pas autorisé à s'afficher par-dessus les autres applis, donc aucun pop-up ne peut apparaître. Accordez l'autorisation sur la TV (Paramètres > Applications > PiPup > Superposition à d'autres applis) ou, depuis un ordinateur, avec adb :\n\n`{command}`\n\nCet avis disparaît tout seul dès que la TV signale l'autorisation."
+    }
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Dodaj telewizor z PiPup",
+        "description": "Wprowadź adres telewizora z Android TV, na którym działa PiPup. Token jest potrzebny tylko wtedy, gdy na urządzeniu włączono uwierzytelnianie.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token (opcjonalnie)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Dodaj telewizor z PiPup",
+        "description": "Wykryto telewizor z PiPup pod adresem {host}. Dodać go do Home Assistant? Token wprowadź tylko wtedy, gdy na urządzeniu włączono uwierzytelnianie.",
+        "data": {
+          "token": "Token (opcjonalnie)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można połączyć się z PiPup pod tym adresem."
+    },
+    "abort": {
+      "already_configured": "Ten telewizor z PiPup jest już skonfigurowany."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Łączność",
+        "state_attributes": {
+          "version": {
+            "name": "Wersja aplikacji"
+          },
+          "active": {
+            "name": "Okienko aktywne"
+          },
+          "count": {
+            "name": "Liczba okienek"
+          },
+          "auth_enabled": {
+            "name": "Uwierzytelnianie włączone"
+          },
+          "push": {
+            "name": "Aktualizacje push"
+          }
+        }
+      },
+      "screen": {
+        "name": "Ekran",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Wygaszacz ekranu"
+          }
+        }
+      },
+      "popup": {
+        "name": "Okienko na ekranie",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "ID okienek"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Uprawnienie do nakładki"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Okienka na ekranie",
+        "state_attributes": {
+          "popups": {
+            "name": "Okienka"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Ostatnie okienko",
+        "state_attributes": {
+          "position": {
+            "name": "Pozycja"
+          },
+          "media": {
+            "name": "Multimedia"
+          },
+          "duration": {
+            "name": "Czas trwania"
+          },
+          "buttons": {
+            "name": "Przyciski"
+          },
+          "tts": {
+            "name": "Zamiana tekstu na mowę"
+          },
+          "sound": {
+            "name": "Dźwięk"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Wybudź ekran"
+      },
+      "dismiss": {
+        "name": "Zamknij okienka"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Wyślij powiadomienie",
+      "description": "Wyświetla rozbudowane wyskakujące powiadomienie na telewizorze z PiPup.",
+      "fields": {
+        "title": {
+          "name": "Tytuł",
+          "description": "Tekst tytułu (ukryty, jeśli pusty)."
+        },
+        "message": {
+          "name": "Wiadomość",
+          "description": "Treść wiadomości (ukryta, jeśli pusta)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "Stałe ID okienka. Ponowne wysłanie z tym samym ID aktualizuje okienko w miejscu (transmisja na żywo gra dalej). Według niego działa też anulowanie."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Liczba sekund, po których powiadomienie zamknie się samo. 0 zostawia je na ekranie do czasu zamknięcia."
+        },
+        "position": {
+          "name": "Pozycja",
+          "description": "Miejsce na ekranie, w którym pojawi się powiadomienie. Pozycje 5–8 wymagają PiPup 0.4.0 lub nowszego."
+        },
+        "tts": {
+          "name": "Zamiana tekstu na mowę",
+          "description": "Tekst odczytywany na głos na telewizorze."
+        },
+        "sound": {
+          "name": "Dźwięk",
+          "description": "\"default\" dla wbudowanego sygnału lub adres URL dźwięku do jednorazowego odtworzenia."
+        },
+        "image_uri": {
+          "name": "Adres URL obrazu",
+          "description": "Obraz do wyświetlenia (adres URL lub base64 data URI). Animowane GIF-y są odtwarzane."
+        },
+        "video_uri": {
+          "name": "Adres URL wideo / transmisji",
+          "description": "Plik wideo lub transmisja na żywo HLS/RTSP do odtworzenia."
+        },
+        "web_uri": {
+          "name": "Adres URL strony internetowej",
+          "description": "Strona internetowa do osadzenia."
+        },
+        "media_width": {
+          "name": "Szerokość multimediów",
+          "description": "Szerokość multimediów w pikselach."
+        },
+        "web_height": {
+          "name": "Wysokość strony internetowej",
+          "description": "Starsza nazwa pola Wysokość multimediów; nadal działa dla stron internetowych."
+        },
+        "background_color": {
+          "name": "Kolor tła",
+          "description": "Kolor tła karty, [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Kolor tytułu",
+          "description": "Kolor tytułu, [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Rozmiar tytułu",
+          "description": "Rozmiar tekstu tytułu."
+        },
+        "message_color": {
+          "name": "Kolor wiadomości",
+          "description": "Kolor tekstu wiadomości, [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Rozmiar wiadomości",
+          "description": "Rozmiar tekstu wiadomości."
+        },
+        "corner_radius": {
+          "name": "Zaokrąglenie rogów",
+          "description": "Zaokrągla rogi karty (px)."
+        },
+        "border_color": {
+          "name": "Kolor obramowania",
+          "description": "Kolor obramowania, [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Grubość obramowania",
+          "description": "Grubość obramowania w px (wymaga koloru obramowania)."
+        },
+        "urgency": {
+          "name": "Pilność",
+          "description": "Informacja (info), Ostrzeżenie (warning) lub Krytyczny (critical): niebieskie, pomarańczowe lub czerwone obramowanie."
+        },
+        "muted": {
+          "name": "Wyciszone",
+          "description": "Odtwarza wideo, strony internetowe, WHEP i siatkę bez dźwięku, aby okienko nigdy nie przejmowało fokusu audio. WHEP i siatki są wyciszone, chyba że wyłączysz tę opcję."
+        },
+        "buttons": {
+          "name": "Przyciski",
+          "description": "Do 3 przycisków obsługiwanych pilotem, każdy z ID i etykietą. Naciśnięcie przycisku wywołuje zdarzenie pipup_button i zamyka okienko."
+        },
+        "button_color": {
+          "name": "Kolor przycisków",
+          "description": "Kolor tła przycisków, [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Kolor tekstu przycisków",
+          "description": "Kolor etykiet przycisków, [AA]RRGGBB; po pominięciu dobierany automatycznie, aby zapewnić kontrast."
+        },
+        "icon_uri": {
+          "name": "URI ikony",
+          "description": "Mała ikona na początku (adres URL lub base64 data URI)."
+        },
+        "show_progress": {
+          "name": "Pokaż pasek postępu",
+          "description": "Pokazuje pasek odliczania, który kurczy się przez czas wyświetlania."
+        },
+        "replace": {
+          "name": "Zastąp",
+          "description": "Najpierw zamyka inne okienka zamiast układać je w stos."
+        },
+        "callback": {
+          "name": "Adres URL wywołania zwrotnego",
+          "description": "Adres URL, który odbiera żądania POST o wyświetleniu, zamknięciu i naciśnięciu przycisku. Przy używaniu przycisków zostaw puste — Home Assistant skonfiguruje to sam i wywoła zdarzenie pipup_button."
+        },
+        "media_position": {
+          "name": "Pozycja multimediów",
+          "description": "Położenie multimediów względem tekstu: góra, dół, lewo lub prawo."
+        },
+        "title_alignment": {
+          "name": "Wyrównanie tytułu",
+          "description": "Wyrównuje tytuł do lewej, do środka lub do prawej."
+        },
+        "message_alignment": {
+          "name": "Wyrównanie wiadomości",
+          "description": "Wyrównuje wiadomość do lewej, do środka lub do prawej."
+        },
+        "animation_type": {
+          "name": "Animacja",
+          "description": "Animacja wejścia i wyjścia: brak, zanikanie, przesuwanie lub skalowanie."
+        },
+        "animation_duration": {
+          "name": "Czas trwania animacji",
+          "description": "Długość animacji w milisekundach."
+        },
+        "animation_exit": {
+          "name": "Animuj przy zamykaniu",
+          "description": "Odtwarza animację także przy zamykaniu powiadomienia."
+        },
+        "fullscreen": {
+          "name": "Pełny ekran",
+          "description": "Wypełnia ekran okienkiem (multimedia dopasowane do ekranu). Wymaga PiPup 0.5.0."
+        },
+        "opacity": {
+          "name": "Nieprzezroczystość",
+          "description": "Nieprzezroczystość okienka od 0 do 1, aby było widać oglądany program."
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "Kamera z Home Assistant do wyświetlenia. Home Assistant przekazuje telewizorowi podpisany link do własnego proxy kamery (lub strumienia HLS albo przesłanego zdjęcia), więc telewizor nigdy nie potrzebuje adresu ani hasła kamery. Zdjęcie służy jako obraz podglądu, zanim ruszy obraz na żywo."
+        },
+        "camera_mode": {
+          "name": "Tryb kamery",
+          "description": "Na żywo MJPEG (mjpeg, domyślnie): z proxy kamery Home Assistant. Strumień HLS (stream): z integracji stream (musi być skonfigurowana; kilka sekund opóźnienia). Zdjęcie (snapshot): jeden obraz wysłany na telewizor (bez przycisków)."
+        },
+        "whep_uri": {
+          "name": "Adres URL WHEP",
+          "description": "Strumień WebRTC z punktu końcowego WHEP, np. /api/webrtc?src=STREAM z go2rtc; opóźnienie znacznie poniżej sekundy. Wymaga PiPup 0.4.0."
+        },
+        "grid": {
+          "name": "Siatka kamer",
+          "description": "Do 9 strumieni WHEP w siatce: lista adresów URL lub elementów z uri, label i poster. Wszystkie muszą pochodzić z tego samego go2rtc. Wymaga PiPup 0.5.0."
+        },
+        "poster_uri": {
+          "name": "Adres URL obrazu podglądu",
+          "description": "Obraz wyświetlany, gdy wideo, strona internetowa lub strumień WHEP się uruchamia; znika wraz z pierwszą klatką."
+        },
+        "poster_mode": {
+          "name": "Tryb obrazu podglądu",
+          "description": "Jak obraz podglądu wypełnia pole multimediów: Dopasuj (fit), Wypełnij (fill), Rozciągnij (stretch) lub Wyśrodkuj (center). Gdy ustawiono tryb, pole zachowuje żądany rozmiar zamiast przyjmować kształt obrazu podglądu. Wymaga PiPup 0.5.0."
+        },
+        "media_height": {
+          "name": "Wysokość multimediów",
+          "description": "Wysokość strony internetowej, strumienia WHEP lub siatki w pikselach."
+        },
+        "buffer_ms": {
+          "name": "Bufor",
+          "description": "Bufor wideo w milisekundach. 150–300 skraca opóźnienie RTSP do ok. 1–2 s; zwiększ, jeśli obraz się zacina. Wymaga PiPup 0.5.0."
+        },
+        "decoder": {
+          "name": "Dekoder wideo",
+          "description": "Automatyczny (auto), Sprzętowy (hardware) lub Programowy (software). Programowy pomaga telewizorom, w których dekoder sprzętowy jest zajęty telewizją na żywo. Wymaga PiPup 0.5.0."
+        },
+        "grid_columns": {
+          "name": "Kolumny siatki",
+          "description": "Liczba kolumn siatki kamer (domyślnie: 2 do 4 kamer, w innym razie 3)."
+        },
+        "grid_labels": {
+          "name": "Etykiety siatki",
+          "description": "Pokazuje etykietę każdej kamery w siatce."
+        },
+        "tts_language": {
+          "name": "Język mowy",
+          "description": "Język BCP-47 odczytywanego tekstu, np. pl-PL. Domyślnie język telewizora."
+        },
+        "sound_volume": {
+          "name": "Głośność dźwięku",
+          "description": "Głośność dźwięku, od 0 do 1. To, co aktualnie gra na telewizorze, na chwilę cichnie."
+        },
+        "dismiss_screensaver": {
+          "name": "Zakończ wygaszacz ekranu",
+          "description": "Kończy wygaszacz ekranu telewizora przed pokazaniem okienka (domyślnie włączone)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Zamknij powiadomienie",
+      "description": "Zamyka okienko na telewizorze z PiPup lub wszystkie.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID okienka do zamknięcia. Zostaw puste, aby zamknąć wszystkie."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Prawy górny róg",
+        "1": "Lewy górny róg",
+        "2": "Prawy dolny róg",
+        "3": "Lewy dolny róg",
+        "4": "Środek",
+        "5": "Środek u góry",
+        "6": "Środek na dole",
+        "7": "Środek po lewej",
+        "8": "Środek po prawej"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Informacja",
+        "warning": "Ostrzeżenie",
+        "critical": "Krytyczny"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Góra (nad tekstem)",
+        "1": "Dół (pod tekstem)",
+        "2": "Po lewej od tekstu",
+        "3": "Po prawej od tekstu"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Do lewej",
+        "1": "Do środka",
+        "2": "Do prawej"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Do lewej",
+        "1": "Do środka",
+        "2": "Do prawej"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Brak",
+        "fade": "Zanikanie",
+        "slide": "Przesuwanie",
+        "scale": "Skalowanie"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Na żywo (MJPEG)",
+        "stream": "Na żywo (strumień HLS)",
+        "snapshot": "Zdjęcie"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Dopasuj",
+        "fill": "Wypełnij",
+        "stretch": "Rozciągnij",
+        "center": "Wyśrodkuj"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automatyczny",
+        "hardware": "Sprzętowy",
+        "software": "Programowy"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup na {name} nie może wyświetlać okienek",
+      "description": "PiPup na **{name}** nie ma uprawnienia do wyświetlania nad innymi aplikacjami, więc żadne okienko nie może się pojawić. Przyznaj je na telewizorze (Ustawienia > Aplikacje > PiPup > Wyświetlanie nad innymi aplikacjami) lub z komputera za pomocą adb:\n\n`{command}`\n\nTen komunikat zniknie sam, gdy telewizor zgłosi uprawnienie."
+    }
+  }
+}

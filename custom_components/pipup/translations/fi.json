@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Lisää PiPup-TV",
+        "description": "Anna PiPupia suorittavan Android TV:n osoite. Todennustunnusta tarvitaan vain, jos olet ottanut todennuksen käyttöön laitteessa.",
+        "data": {
+          "host": "Isäntä",
+          "port": "Portti",
+          "token": "Todennustunnus (valinnainen)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Lisää PiPup-TV",
+        "description": "PiPup-TV löydettiin osoitteesta {host}. Lisätäänkö se Home Assistantiin? Anna todennustunnus vain, jos todennus on käytössä laitteessa.",
+        "data": {
+          "token": "Todennustunnus (valinnainen)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PiPup-sovellukseen ei saatu yhteyttä tähän osoitteeseen."
+    },
+    "abort": {
+      "already_configured": "Tämä PiPup-TV on jo määritetty."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Yhteys",
+        "state_attributes": {
+          "version": {
+            "name": "Sovellusversio"
+          },
+          "active": {
+            "name": "Ponnahdusikkuna aktiivinen"
+          },
+          "count": {
+            "name": "Ponnahdusikkunoiden määrä"
+          },
+          "auth_enabled": {
+            "name": "Todennus käytössä"
+          },
+          "push": {
+            "name": "Push-päivitykset"
+          }
+        }
+      },
+      "screen": {
+        "name": "Näyttö",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Näytönsäästäjä"
+          }
+        }
+      },
+      "popup": {
+        "name": "Ponnahdusikkuna näytöllä",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "Ponnahdusikkunoiden ID:t"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Näyttölupa"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Ponnahdusikkunat näytöllä",
+        "state_attributes": {
+          "popups": {
+            "name": "Ponnahdusikkunat"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Viimeisin ponnahdusikkuna",
+        "state_attributes": {
+          "position": {
+            "name": "Sijainti"
+          },
+          "media": {
+            "name": "Media"
+          },
+          "duration": {
+            "name": "Kesto"
+          },
+          "buttons": {
+            "name": "Painikkeet"
+          },
+          "tts": {
+            "name": "Tekstistä puheeksi"
+          },
+          "sound": {
+            "name": "Ääni"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Herätä näyttö"
+      },
+      "dismiss": {
+        "name": "Sulje ponnahdusikkunat"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Lähetä ilmoitus",
+      "description": "Näyttää monipuolisen ponnahdusilmoituksen PiPup-TV:ssä.",
+      "fields": {
+        "title": {
+          "name": "Otsikko",
+          "description": "Otsikkoteksti (piilotetaan, jos tyhjä)."
+        },
+        "message": {
+          "name": "Viesti",
+          "description": "Viestin teksti (piilotetaan, jos tyhjä)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "Pysyvä ponnahdusikkunan ID. Uudelleenlähetys samalla ID:llä päivittää ikkunan paikallaan (reaaliaikainen virta jatkaa toistoa). Käytetään myös kohteena, kun ikkuna perutaan."
+        },
+        "duration": {
+          "name": "Kesto",
+          "description": "Sekunnit, joiden jälkeen ilmoitus sulkeutuu automaattisesti. 0 pitää sen näytöllä, kunnes se suljetaan."
+        },
+        "position": {
+          "name": "Sijainti",
+          "description": "Mihin kohtaan näyttöä ilmoitus tulee. Sijainnit 5–8 edellyttävät PiPup 0.4.0 -versiota tai uudempaa."
+        },
+        "tts": {
+          "name": "Tekstistä puheeksi",
+          "description": "Teksti, joka luetaan ääneen TV:ssä."
+        },
+        "sound": {
+          "name": "Ääni",
+          "description": "\"default\" sisäänrakennetulle merkkiäänelle tai kerran toistettavan äänen URL-osoite."
+        },
+        "image_uri": {
+          "name": "Kuvan URL",
+          "description": "Näytettävä kuva (URL tai base64-data-URI). Animoidut GIF-kuvat animoituvat."
+        },
+        "video_uri": {
+          "name": "Videon / virran URL",
+          "description": "Toistettava videotiedosto tai reaaliaikainen HLS/RTSP-virta."
+        },
+        "web_uri": {
+          "name": "Verkkosivun URL",
+          "description": "Upotettava verkkosivu."
+        },
+        "media_width": {
+          "name": "Median leveys",
+          "description": "Median leveys pikseleinä."
+        },
+        "web_height": {
+          "name": "Verkkosivun korkeus",
+          "description": "Median korkeuden vanhempi nimi; toimii edelleen verkkosivuilla."
+        },
+        "background_color": {
+          "name": "Taustaväri",
+          "description": "Kortin tausta, [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Otsikon väri",
+          "description": "Otsikon väri, [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Otsikon koko",
+          "description": "Otsikkotekstin koko."
+        },
+        "message_color": {
+          "name": "Viestin väri",
+          "description": "Viestitekstin väri, [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Viestin koko",
+          "description": "Viestitekstin koko."
+        },
+        "corner_radius": {
+          "name": "Kulmien pyöristys",
+          "description": "Pyöristää kortin kulmat (px)."
+        },
+        "border_color": {
+          "name": "Reunuksen väri",
+          "description": "Reunuksen väri, [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Reunuksen leveys",
+          "description": "Reunuksen paksuus pikseleinä (vaatii reunuksen värin)."
+        },
+        "urgency": {
+          "name": "Kiireellisyys",
+          "description": "Tieto (info), Varoitus (warning) tai Kriittinen (critical): sininen, oranssi tai punainen reunus esiasetuksena."
+        },
+        "muted": {
+          "name": "Mykistetty",
+          "description": "Toistaa videon, verkkosivun, WHEP-virran ja ruudukon ilman ääntä, jotta ponnahdusikkuna ei koskaan pysäytä muuta ääntä. WHEP ja ruudukot ovat mykistettyjä, ellei asetusta poisteta käytöstä."
+        },
+        "buttons": {
+          "name": "Painikkeet",
+          "description": "Enintään 3 kaukosäätimellä käytettävää painiketta, joilla kullakin on ID ja nimike. Painikkeen painaminen laukaisee pipup_button-tapahtuman ja sulkee ponnahdusikkunan."
+        },
+        "button_color": {
+          "name": "Painikkeen väri",
+          "description": "Painikkeiden taustaväri, [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Painikkeen tekstin väri",
+          "description": "Painikkeiden tekstin väri, [AA]RRGGBB. Kontrasti valitaan automaattisesti, jos arvo jätetään pois."
+        },
+        "icon_uri": {
+          "name": "Kuvakkeen URI",
+          "description": "Pieni kuvake tekstin edessä (URL tai base64-data-URI)."
+        },
+        "show_progress": {
+          "name": "Näytä edistymispalkki",
+          "description": "Näyttää loppuaikaa osoittavan palkin, joka tyhjenee keston kuluessa."
+        },
+        "replace": {
+          "name": "Korvaa",
+          "description": "Tyhjentää muut ponnahdusikkunat ensin pinoamisen sijaan."
+        },
+        "callback": {
+          "name": "Takaisinkutsun URL",
+          "description": "URL, joka vastaanottaa POST-kutsut, kun ponnahdusikkuna näytetään, suljetaan tai painiketta painetaan. Jätä tyhjäksi painikkeita käytettäessä – Home Assistant hoitaa tämän ja laukaisee pipup_button-tapahtuman."
+        },
+        "media_position": {
+          "name": "Median sijainti",
+          "description": "Median paikka tekstiin nähden: ylhäällä, alhaalla, vasemmalla tai oikealla."
+        },
+        "title_alignment": {
+          "name": "Otsikon tasaus",
+          "description": "Tasaa otsikon vasemmalle, keskelle tai oikealle."
+        },
+        "message_alignment": {
+          "name": "Viestin tasaus",
+          "description": "Tasaa viestin vasemmalle, keskelle tai oikealle."
+        },
+        "animation_type": {
+          "name": "Animaatio",
+          "description": "Sisääntulo- ja poistumisanimaatio: ei mitään, häivytys, liuku tai skaalaus."
+        },
+        "animation_duration": {
+          "name": "Animaation kesto",
+          "description": "Animaation pituus millisekunteina."
+        },
+        "animation_exit": {
+          "name": "Animoi suljettaessa",
+          "description": "Toistaa animaation myös, kun ilmoitus suljetaan."
+        },
+        "fullscreen": {
+          "name": "Koko näyttö",
+          "description": "Täyttää näytön ponnahdusikkunalla (media sovitetaan näyttöön). Edellyttää PiPup 0.5.0 -versiota."
+        },
+        "opacity": {
+          "name": "Peittävyys",
+          "description": "Ponnahdusikkunan peittävyys 0–1, jotta TV-kuva näkyy läpi."
+        },
+        "camera_entity": {
+          "name": "Kamera",
+          "description": "Näytettävä Home Assistantin kamera. Home Assistant antaa TV:lle allekirjoitetun linkin omaan kameran välityspalvelimeensa (tai HLS-virtaan tai ladattuun tilannekuvaan), joten TV ei koskaan tarvitse kameran osoitetta tai salasanaa. Tilannekuvaa käytetään esikatselukuvana, kunnes reaaliaikainen kuva käynnistyy."
+        },
+        "camera_mode": {
+          "name": "Kameran tila",
+          "description": "Reaaliaikainen MJPEG (mjpeg, oletus): Home Assistantin kameran välityspalvelimen kautta. HLS-virta (stream): stream-integraation kautta, jonka on oltava määritetty; muutaman sekunnin viive. Tilannekuva (snapshot): yksittäinen kuva, joka lähetetään TV:lle, ei painikkeita."
+        },
+        "whep_uri": {
+          "name": "WHEP-URL",
+          "description": "WebRTC-virta WHEP-päätepisteestä, esimerkiksi go2rtc:n /api/webrtc?src=STREAM; selvästi alle sekunnin viive. Edellyttää PiPup 0.4.0 -versiota."
+        },
+        "grid": {
+          "name": "Kameraruudukko",
+          "description": "Enintään 9 WHEP-virtaa ruudukossa: luettelo URL-osoitteista tai kohteista, joilla on uri, label ja poster. Kaikkien on tultava samasta go2rtc:stä. Edellyttää PiPup 0.5.0 -versiota."
+        },
+        "poster_uri": {
+          "name": "Esikatselukuvan URL",
+          "description": "Kuva, joka näytetään videon, verkkosivun tai WHEP-virran käynnistyessä ja häivytetään ensimmäisen ruudun kohdalla."
+        },
+        "poster_mode": {
+          "name": "Esikatselukuvan tila",
+          "description": "Miten esikatselukuva täyttää median alueen: Sovita (fit), Täytä (fill), Venytä (stretch) tai Keskitä (center). Kun tila on asetettu, alue säilyttää pyydetyn kokonsa eikä muotoudu esikatselukuvan mukaan. Edellyttää PiPup 0.5.0 -versiota."
+        },
+        "media_height": {
+          "name": "Median korkeus",
+          "description": "Verkkosivun, WHEP-virran tai ruudukon korkeus pikseleinä."
+        },
+        "buffer_ms": {
+          "name": "Puskuri",
+          "description": "Videopuskuri millisekunteina. 150–300 lyhentää RTSP-viiveen noin 1–2 sekuntiin; kasvata arvoa, jos virta pätkii. Edellyttää PiPup 0.5.0 -versiota."
+        },
+        "decoder": {
+          "name": "Videodekooderi",
+          "description": "Automaattinen (auto), Laitteisto (hardware) tai Ohjelmisto (software). Ohjelmisto auttaa televisioissa, joiden laitteistodekooderi on varattu TV-lähetykselle. Edellyttää PiPup 0.5.0 -versiota."
+        },
+        "grid_columns": {
+          "name": "Ruudukon sarakkeet",
+          "description": "Kameraruudukon sarakkeiden määrä (oletus: 2 enintään 4 kameralla, muuten 3)."
+        },
+        "grid_labels": {
+          "name": "Ruudukon nimikkeet",
+          "description": "Näytä kunkin kameran nimike ruudukossa."
+        },
+        "tts_language": {
+          "name": "Tekstistä puheeksi -kieli",
+          "description": "Puhutun tekstin BCP-47-kieli, esim. fi-FI. Jos kieltä ei ole annettu, käytetään TV:n kieltä."
+        },
+        "sound_volume": {
+          "name": "Äänenvoimakkuus",
+          "description": "Äänen voimakkuus, 0–1. TV:ssä toistuva ääni hiljenee hetkeksi."
+        },
+        "dismiss_screensaver": {
+          "name": "Lopeta näytönsäästäjä",
+          "description": "Lopettaa TV:n näytönsäästäjän ennen ponnahdusikkunan näyttämistä (oletuksena päällä)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Sulje ilmoitus",
+      "description": "Sulkee yhden tai kaikki PiPup-TV:n ponnahdusikkunat.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Suljettavan ponnahdusikkunan ID. Jätä tyhjäksi, jos haluat sulkea kaikki."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Ylhäällä oikealla",
+        "1": "Ylhäällä vasemmalla",
+        "2": "Alhaalla oikealla",
+        "3": "Alhaalla vasemmalla",
+        "4": "Keskellä",
+        "5": "Ylhäällä keskellä",
+        "6": "Alhaalla keskellä",
+        "7": "Keskellä vasemmalla",
+        "8": "Keskellä oikealla"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Tieto",
+        "warning": "Varoitus",
+        "critical": "Kriittinen"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Ylhäällä (tekstin yläpuolella)",
+        "1": "Alhaalla (tekstin alapuolella)",
+        "2": "Tekstin vasemmalla puolella",
+        "3": "Tekstin oikealla puolella"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Vasen",
+        "1": "Keskitetty",
+        "2": "Oikea"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Vasen",
+        "1": "Keskitetty",
+        "2": "Oikea"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Ei mitään",
+        "fade": "Häivytys",
+        "slide": "Liuku",
+        "scale": "Skaalaus"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Reaaliaikainen (MJPEG)",
+        "stream": "Reaaliaikainen (HLS-virta)",
+        "snapshot": "Tilannekuva"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Sovita",
+        "fill": "Täytä",
+        "stretch": "Venytä",
+        "center": "Keskitä"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automaattinen",
+        "hardware": "Laitteisto",
+        "software": "Ohjelmisto"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup-sovellus laitteessa {name} ei voi näyttää ponnahdusikkunoita",
+      "description": "PiPup-sovelluksella laitteessa **{name}** ei ole lupaa näkyä muiden sovellusten päällä, joten ponnahdusikkunoita ei voi näyttää. Myönnä lupa TV:ssä (Asetukset > Sovellukset > PiPup > Näytä muiden sovellusten päällä) tai tietokoneelta adb:n avulla:\n\n`{command}`\n\nTämä ilmoitus poistuu itsestään, kun TV ilmoittaa luvan olevan myönnetty."
+    }
+  }
+}

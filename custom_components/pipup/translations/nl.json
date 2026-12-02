@@ -1,0 +1,415 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Een PiPup-tv toevoegen",
+        "description": "Voer het adres in van de Android TV waarop PiPup draait. Het token is alleen nodig als verificatie op het apparaat is ingeschakeld.",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "token": "Token (optioneel)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Een PiPup-tv toevoegen",
+        "description": "Er is een PiPup-tv gevonden op {host}. Toevoegen aan Home Assistant? Voer alleen een token in als verificatie op het apparaat is ingeschakeld.",
+        "data": {
+          "token": "Token (optioneel)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PiPup is op dat adres niet bereikbaar."
+    },
+    "abort": {
+      "already_configured": "Deze PiPup-tv is al geconfigureerd."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Connectiviteit",
+        "state_attributes": {
+          "version": {
+            "name": "App-versie"
+          },
+          "active": {
+            "name": "Pop-up actief"
+          },
+          "count": {
+            "name": "Aantal pop-ups"
+          },
+          "auth_enabled": {
+            "name": "Verificatie ingeschakeld"
+          },
+          "push": {
+            "name": "Push-updates"
+          }
+        }
+      },
+      "screen": {
+        "name": "Scherm",
+        "state_attributes": {
+          "screensaver": {
+            "name": "Screensaver"
+          }
+        }
+      },
+      "popup": {
+        "name": "Pop-up op scherm",
+        "state_attributes": {
+          "popup_ids": {
+            "name": "Pop-up-id's"
+          }
+        }
+      },
+      "overlay_permission": {
+        "name": "Overlaytoestemming"
+      }
+    },
+    "sensor": {
+      "popups": {
+        "name": "Pop-ups op scherm",
+        "state_attributes": {
+          "popups": {
+            "name": "Pop-ups"
+          }
+        }
+      },
+      "last_popup": {
+        "name": "Laatste pop-up",
+        "state_attributes": {
+          "position": {
+            "name": "Positie"
+          },
+          "media": {
+            "name": "Media"
+          },
+          "duration": {
+            "name": "Duur"
+          },
+          "buttons": {
+            "name": "Knoppen"
+          },
+          "tts": {
+            "name": "Tekst-naar-spraak"
+          },
+          "sound": {
+            "name": "Geluid"
+          }
+        }
+      }
+    },
+    "button": {
+      "wake": {
+        "name": "Scherm wakker maken"
+      },
+      "dismiss": {
+        "name": "Pop-ups sluiten"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Melding verzenden",
+      "description": "Toont een uitgebreide pop-upmelding op een PiPup-tv.",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Titeltekst (verborgen als leeg)."
+        },
+        "message": {
+          "name": "Bericht",
+          "description": "Berichttekst (verborgen als leeg)."
+        },
+        "id": {
+          "name": "ID",
+          "description": "Vaste pop-up-id. Opnieuw verzenden met dezelfde id werkt de pop-up ter plekke bij (een livestream blijft spelen). Met deze id sluit je de pop-up ook."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Seconden voordat de melding automatisch sluit. Bij 0 blijft de melding op het scherm tot ze wordt gesloten."
+        },
+        "position": {
+          "name": "Positie",
+          "description": "Waar op het scherm de melding verschijnt. Posities 5–8 vereisen PiPup 0.4.0 of nieuwer."
+        },
+        "tts": {
+          "name": "Tekst-naar-spraak",
+          "description": "Tekst die op de tv hardop wordt uitgesproken."
+        },
+        "sound": {
+          "name": "Geluid",
+          "description": "“default” voor het ingebouwde meldingsgeluid, of de URL van een geluid dat eenmaal wordt afgespeeld."
+        },
+        "image_uri": {
+          "name": "Afbeeldings-URL",
+          "description": "Weer te geven afbeelding (URL of base64-data-URI). Geanimeerde GIF's worden afgespeeld."
+        },
+        "video_uri": {
+          "name": "Video-/stream-URL",
+          "description": "Videobestand of live HLS-/RTSP-stream om af te spelen."
+        },
+        "web_uri": {
+          "name": "Webpagina-URL",
+          "description": "In te sluiten webpagina."
+        },
+        "media_width": {
+          "name": "Mediabreedte",
+          "description": "Breedte van de media in pixels."
+        },
+        "web_height": {
+          "name": "Webpaginahoogte",
+          "description": "Oude naam voor Mediahoogte; werkt nog voor webpagina's."
+        },
+        "background_color": {
+          "name": "Achtergrondkleur",
+          "description": "Achtergrond van de kaart, [AA]RRGGBB."
+        },
+        "title_color": {
+          "name": "Titelkleur",
+          "description": "Kleur van de titel, [AA]RRGGBB."
+        },
+        "title_size": {
+          "name": "Titelgrootte",
+          "description": "Tekstgrootte van de titel."
+        },
+        "message_color": {
+          "name": "Berichtkleur",
+          "description": "Kleur van de berichttekst, [AA]RRGGBB."
+        },
+        "message_size": {
+          "name": "Berichtgrootte",
+          "description": "Tekstgrootte van het bericht."
+        },
+        "corner_radius": {
+          "name": "Hoekafronding",
+          "description": "Rondt de hoeken van de kaart af (px)."
+        },
+        "border_color": {
+          "name": "Randkleur",
+          "description": "Kleur van de rand, [AA]RRGGBB."
+        },
+        "border_width": {
+          "name": "Randdikte",
+          "description": "Dikte van de rand in px (vereist een randkleur)."
+        },
+        "urgency": {
+          "name": "Urgentie",
+          "description": "Info (info), Waarschuwing (warning) of Kritiek (critical): een blauwe, oranje of rode rand als voorinstelling."
+        },
+        "muted": {
+          "name": "Gedempt",
+          "description": "Speelt video-, web-, WHEP- en rastermedia zonder geluid af, zodat de pop-up nooit de audiofocus overneemt. WHEP en rasters zijn gedempt, tenzij ingesteld op false."
+        },
+        "buttons": {
+          "name": "Knoppen",
+          "description": "Maximaal 3 knoppen die met de afstandsbediening te bedienen zijn, elk met een id en een label. Een druk op een knop activeert een pipup_button-gebeurtenis en sluit de pop-up."
+        },
+        "button_color": {
+          "name": "Knopkleur",
+          "description": "Achtergrondkleur van de knoppen, [AA]RRGGBB."
+        },
+        "button_text_color": {
+          "name": "Knoptekstkleur",
+          "description": "Kleur van het knoplabel, [AA]RRGGBB; kiest automatisch een goed contrast als je niets opgeeft."
+        },
+        "icon_uri": {
+          "name": "Pictogram-URI",
+          "description": "Klein pictogram vooraan (URL of base64-data-URI)."
+        },
+        "show_progress": {
+          "name": "Voortgangsbalk tonen",
+          "description": "Toont een aftelbalk die tijdens de duur leegloopt."
+        },
+        "replace": {
+          "name": "Vervangen",
+          "description": "Wist eerst andere pop-ups in plaats van ze te stapelen."
+        },
+        "callback": {
+          "name": "Callback-URL",
+          "description": "URL die de POST-verzoeken voor getoond, gesloten en knop ontvangt. Laat leeg als je knoppen gebruikt: Home Assistant regelt dit automatisch en activeert een pipup_button-gebeurtenis."
+        },
+        "media_position": {
+          "name": "Mediapositie",
+          "description": "Waar de media ten opzichte van de tekst staan: boven, onder, links of rechts."
+        },
+        "title_alignment": {
+          "name": "Titeluitlijning",
+          "description": "Lijnt de titel links, gecentreerd of rechts uit."
+        },
+        "message_alignment": {
+          "name": "Berichtuitlijning",
+          "description": "Lijnt het bericht links, gecentreerd of rechts uit."
+        },
+        "animation_type": {
+          "name": "Animatie",
+          "description": "Animatie bij verschijnen en verdwijnen: geen, vervagen, schuiven of schalen."
+        },
+        "animation_duration": {
+          "name": "Animatieduur",
+          "description": "Duur van de animatie in milliseconden."
+        },
+        "animation_exit": {
+          "name": "Animeren bij sluiten",
+          "description": "Speelt de animatie ook af wanneer de melding wordt gesloten."
+        },
+        "fullscreen": {
+          "name": "Volledig scherm",
+          "description": "Vult het scherm met de pop-up (media passen binnen het scherm). Vereist PiPup 0.5.0."
+        },
+        "opacity": {
+          "name": "Dekking",
+          "description": "Dekking van de pop-up van 0 tot 1, zodat live-tv doorschijnt."
+        },
+        "camera_entity": {
+          "name": "Camera",
+          "description": "Een Home Assistant-camera om te tonen. Home Assistant geeft de tv een ondertekende link naar zijn eigen cameraproxy (of HLS-stream, of een geüploade momentopname), zodat de tv nooit het adres of wachtwoord van de camera nodig heeft. Een momentopname dient als voorbeeldafbeelding terwijl de live weergave start."
+        },
+        "camera_mode": {
+          "name": "Cameramodus",
+          "description": "Live MJPEG (mjpeg, standaard): via de cameraproxy van Home Assistant. HLS-stream (stream): via de stream-integratie, die moet zijn ingesteld; enkele seconden vertraging. Momentopname (snapshot): één stilstaand beeld dat naar de tv wordt geüpload, zonder knoppen."
+        },
+        "whep_uri": {
+          "name": "WHEP-URL",
+          "description": "WebRTC-stream van een WHEP-endpoint zoals /api/webrtc?src=STREAM van go2rtc; ruim minder dan een seconde achter op de camera. Vereist PiPup 0.4.0."
+        },
+        "grid": {
+          "name": "Cameraraster",
+          "description": "Maximaal 9 WHEP-streams in een raster: een lijst met URL's of met items met uri, label en poster. Alle moeten van dezelfde go2rtc komen. Vereist PiPup 0.5.0."
+        },
+        "poster_uri": {
+          "name": "URL van voorbeeldafbeelding",
+          "description": "Stilstaand beeld dat wordt getoond terwijl een video, webpagina of WHEP-stream start; vervaagt bij het eerste frame."
+        },
+        "poster_mode": {
+          "name": "Modus voorbeeldafbeelding",
+          "description": "Hoe de voorbeeldafbeelding het mediavak vult: Aanpassen (fit), Vullen (fill), Uitrekken (stretch) of Centreren (center). Als dit is ingesteld, behoudt het vak de gevraagde grootte in plaats van de vorm van de afbeelding aan te nemen. Vereist PiPup 0.5.0."
+        },
+        "media_height": {
+          "name": "Mediahoogte",
+          "description": "Hoogte van web-, WHEP- of rastermedia in pixels."
+        },
+        "buffer_ms": {
+          "name": "Buffer",
+          "description": "Videobuffer in milliseconden. 150–300 verlaagt de RTSP-vertraging tot ongeveer 1–2 s; verhoog de waarde als de stream hapert. Vereist PiPup 0.5.0."
+        },
+        "decoder": {
+          "name": "Videodecoder",
+          "description": "Automatisch (auto), Hardware (hardware) of Software (software). Software helpt bij tv's waarvan de hardwaredecoder bezet is door live-tv. Vereist PiPup 0.5.0."
+        },
+        "grid_columns": {
+          "name": "Rasterkolommen",
+          "description": "Kolommen in het cameraraster (standaard: 2 tot 4 camera's, anders 3)."
+        },
+        "grid_labels": {
+          "name": "Rasterlabels",
+          "description": "Toont het label van elke camera in het raster."
+        },
+        "tts_language": {
+          "name": "Taal voor tekst-naar-spraak",
+          "description": "BCP-47-taal voor de uitgesproken tekst, bijv. nl-NL. Valt terug op de taal van de tv."
+        },
+        "sound_volume": {
+          "name": "Geluidsvolume",
+          "description": "Volume van het geluid, 0 tot 1. Wat de tv afspeelt, wordt even zachter."
+        },
+        "dismiss_screensaver": {
+          "name": "Screensaver beëindigen",
+          "description": "Beëindigt de screensaver van de tv voordat de pop-up wordt getoond (standaard aan)."
+        }
+      }
+    },
+    "dismiss": {
+      "name": "Melding sluiten",
+      "description": "Sluit een pop-up op een PiPup-tv, of alle pop-ups.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Id van de pop-up die moet sluiten. Laat leeg om alle pop-ups te sluiten."
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "0": "Rechtsboven",
+        "1": "Linksboven",
+        "2": "Rechtsonder",
+        "3": "Linksonder",
+        "4": "Midden",
+        "5": "Midden boven",
+        "6": "Midden onder",
+        "7": "Midden links",
+        "8": "Midden rechts"
+      }
+    },
+    "urgency": {
+      "options": {
+        "info": "Info",
+        "warning": "Waarschuwing",
+        "critical": "Kritiek"
+      }
+    },
+    "media_position": {
+      "options": {
+        "0": "Boven (boven de tekst)",
+        "1": "Onder (onder de tekst)",
+        "2": "Links van de tekst",
+        "3": "Rechts van de tekst"
+      }
+    },
+    "title_alignment": {
+      "options": {
+        "0": "Links",
+        "1": "Gecentreerd",
+        "2": "Rechts"
+      }
+    },
+    "message_alignment": {
+      "options": {
+        "0": "Links",
+        "1": "Gecentreerd",
+        "2": "Rechts"
+      }
+    },
+    "animation_type": {
+      "options": {
+        "none": "Geen",
+        "fade": "Vervagen",
+        "slide": "Schuiven",
+        "scale": "Schalen"
+      }
+    },
+    "camera_mode": {
+      "options": {
+        "mjpeg": "Live (MJPEG)",
+        "stream": "Live (HLS-stream)",
+        "snapshot": "Momentopname"
+      }
+    },
+    "poster_mode": {
+      "options": {
+        "fit": "Aanpassen",
+        "fill": "Vullen",
+        "stretch": "Uitrekken",
+        "center": "Centreren"
+      }
+    },
+    "decoder": {
+      "options": {
+        "auto": "Automatisch",
+        "hardware": "Hardware",
+        "software": "Software"
+      }
+    }
+  },
+  "issues": {
+    "overlay_permission": {
+      "title": "PiPup op {name} kan geen pop-ups tonen",
+      "description": "PiPup op **{name}** mag niet over andere apps heen worden weergegeven, dus er kan geen pop-up verschijnen. Verleen de toestemming op de tv (Instellingen > Apps > PiPup > Op andere apps weergeven) of vanaf een computer met adb:\n\n`{command}`\n\nDeze waarschuwing verdwijnt vanzelf zodra de tv de toestemming meldt."
+    }
+  }
+}
