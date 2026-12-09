@@ -99,6 +99,20 @@
             "name": "Lyd"
           }
         }
+      },
+      "video_popups": {
+        "name": "Video-pop-ups ad gangen",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Dekodertest, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Dekodertest, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Dekodertest kørt"
+          }
+        }
       }
     },
     "button": {

@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 # Keys a push adds on top of the /status snapshot; stripped before it becomes coordinator data.
-_PUSH_ONLY_KEYS = ("event", "reason", "shownId", "removedId", "updatedId")
+_PUSH_ONLY_KEYS = ("event", "reason", "error", "shownId", "removedId", "updatedId")
 
 
 class PipupCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -190,6 +190,10 @@ class PipupCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             hass_event["popup_id"] = popup_id
         if reason := body.get("reason"):
             hass_event["reason"] = reason
+        # Why a popup failed, with reason "error" (PiPup 0.6.0+): "decoder_unavailable" when a video
+        # found no free decoder.
+        if error := body.get("error"):
+            hass_event["error"] = error
         self.hass.bus.async_fire(EVENT_PUSH, hass_event)
 
     # endregion

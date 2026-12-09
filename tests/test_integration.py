@@ -110,6 +110,49 @@ async def test_push_updates_state_and_fires_events(
     }
     assert events[-1].data["device_id"]
 
+    # PiPup 0.6.0+ says why a popup failed; the event carries it, the stored status does not.
+    await client.post(
+        path,
+        json=make_status(
+            event="popup_removed", removedId="cam", reason="error", error="decoder_unavailable"
+        ),
+    )
+    await hass.async_block_till_done()
+    assert events[-1].data["reason"] == "error"
+    assert events[-1].data["error"] == "decoder_unavailable"
+    assert "error" not in config_entry.runtime_data.coordinator.data
+
+
+async def test_video_popups_sensor_shows_the_limit_and_decoder_test(
+    ha_with_url: HomeAssistant, config_entry: MockConfigEntry, tv: AiohttpClientMocker
+) -> None:
+    tv.clear_requests()
+    tv.get(
+        f"{BASE}/status",
+        json=make_status(
+            version="0.6.2",
+            maxVideoPopups=4,
+            decoderTest={"720p": 4, "1080p": 3, "at": "2026-12-09T05:12:30Z"},
+        ),
+    )
+    tv.post(f"{BASE}/push", json={"enabled": True})
+    await setup_tv(ha_with_url, config_entry)
+
+    state = ha_with_url.states.get("sensor.pipup_living_room_video_popups_at_once")
+    assert state.state == "4"
+    assert state.attributes["decoder_test_720p"] == 4
+    assert state.attributes["decoder_test_1080p"] == 3
+    assert state.attributes["decoder_tested_at"] == "2026-12-09T05:12:30Z"
+
+
+async def test_video_popups_sensor_is_unknown_with_an_older_app(
+    ha_with_url: HomeAssistant, config_entry: MockConfigEntry, tv: AiohttpClientMocker
+) -> None:
+    await setup_tv(ha_with_url, config_entry)
+    state = ha_with_url.states.get("sensor.pipup_living_room_video_popups_at_once")
+    assert state.state == "unknown"
+    assert state.attributes["decoder_test_1080p"] is None
+
 
 async def test_push_from_another_tv_is_ignored(
     ha_with_url: HomeAssistant,

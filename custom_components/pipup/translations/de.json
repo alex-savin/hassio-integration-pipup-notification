@@ -99,6 +99,20 @@
             "name": "Ton"
           }
         }
+      },
+      "video_popups": {
+        "name": "Video-Pop-ups gleichzeitig",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Decoder-Test, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Decoder-Test, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Decoder-Test ausgeführt"
+          }
+        }
       }
     },
     "button": {

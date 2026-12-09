@@ -99,6 +99,20 @@
             "name": "Dźwięk"
           }
         }
+      },
+      "video_popups": {
+        "name": "Okienka wideo jednocześnie",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Test dekoderów, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Test dekoderów, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Test dekoderów wykonany"
+          }
+        }
       }
     },
     "button": {

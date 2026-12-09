@@ -26,6 +26,9 @@
       },
       "last_popup": {
         "default": "mdi:message-arrow-right-outline"
+      },
+      "video_popups": {
+        "default": "mdi:video-box"
       }
     },
     "button": {

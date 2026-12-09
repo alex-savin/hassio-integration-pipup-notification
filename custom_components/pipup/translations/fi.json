@@ -99,6 +99,20 @@
             "name": "Ääni"
           }
         }
+      },
+      "video_popups": {
+        "name": "Videoponnahdusikkunoita kerralla",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Dekooderitesti, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Dekooderitesti, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Dekooderitesti ajettu"
+          }
+        }
       }
     },
     "button": {
