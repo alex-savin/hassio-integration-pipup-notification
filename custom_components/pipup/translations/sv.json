@@ -99,6 +99,20 @@
             "name": "Ljud"
           }
         }
+      },
+      "video_popups": {
+        "name": "Videopopupfönster samtidigt",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Avkodartest, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Avkodartest, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Avkodartest kört"
+          }
+        }
       }
     },
     "button": {

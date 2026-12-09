@@ -99,6 +99,20 @@
             "name": "Sonido"
           }
         }
+      },
+      "video_popups": {
+        "name": "Ventanas de vídeo a la vez",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Prueba de decodificadores, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Prueba de decodificadores, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Prueba de decodificadores realizada"
+          }
+        }
       }
     },
     "button": {

@@ -99,6 +99,20 @@
             "name": "Som"
           }
         }
+      },
+      "video_popups": {
+        "name": "Pop-ups de vídeo simultâneos",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Teste de decodificadores, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Teste de decodificadores, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Teste de decodificadores realizado"
+          }
+        }
       }
     },
     "button": {

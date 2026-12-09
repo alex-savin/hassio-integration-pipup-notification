@@ -40,6 +40,7 @@ automatically**.
 - 📊 **Entities**:
   - connectivity, screen on or off, and popup on screen;
   - popups on screen and the last popup received;
+  - how many video popups the TV plays at once, with its decoder test's scores;
   - a "Wake screen" and a "Dismiss popups" button.
 - 🛠️ **Repairs**: if the TV loses "display over other apps" (no popup can appear),
   a repair notice shows how to grant it again.
@@ -61,6 +62,7 @@ automatically**.
 |---|---|
 | Push state, positions 5–8, `whep_uri`, `poster_uri`, opacity, sound volume, TTS language, wake screen | 0.4.0 |
 | `grid`, `fullscreen`, `buffer_ms`, `decoder`, `poster_mode`, a wake that reports whether the screen came on | 0.5.0 |
+| Up to 4 video popups at once (a setting on the TV), the video popups sensor, `error` on `pipup_event` | 0.6.0 |
 
 The integration refuses positions 5–8, `whep` and `grid` on older apps, because those
 would make an old app reject the whole notification. Other new options are ignored by
@@ -192,6 +194,17 @@ Credentials in the URL (`user:pass@host`) work for RTSP, and from PiPup 0.5.0 al
 `http(s)://` video and image URLs. For Home Assistant cameras, `camera_entity` avoids
 credentials altogether.
 
+**Several cameras at once.** Each `video_uri` popup uses one of the TV's hardware video
+decoders, so by default the TV plays two together and a third replaces the oldest
+(`pipup_event` with `reason: evicted`). From PiPup 0.6.0 the TV's web page
+(`http://<tv-ip>:7979`) can raise that to 3 or 4 under **Video popups at once**. Run
+**Test video decoders** there first, to see how many the TV really plays smoothly; the
+**Video popups at once** sensor shows the setting and the test's scores. For four cameras
+in the four corners, send four popups with `position` 0–3, `duration: 0` and their own
+`id`. Cameras' lower-resolution substreams fit more easily than 1080p main streams. A
+popup that finds no free decoder is removed with `reason: error` and
+`error: decoder_unavailable`. `web_uri`, `whep_uri` and `grid` popups stay at two at once.
+
 ### Buttons
 
 Add up to **three** remote-operable buttons. When a popup has `buttons`, the integration
@@ -257,6 +270,7 @@ data:
 | `binary_sensor.pipup_<name>_overlay_permission` | Problem sensor: on when PiPup may not draw over other apps. |
 | `sensor.pipup_<name>_popups_on_screen` | Number of popups on screen; attribute `popups` with each one's details. |
 | `sensor.pipup_<name>_last_popup` | Id of the last popup the TV received; position, media and so on as attributes. |
+| `sensor.pipup_<name>_video_popups_at_once` | Diagnostic (PiPup 0.6.0+): how many video popups the TV plays at once. Attributes `decoder_test_720p`, `decoder_test_1080p` (how many the decoder test played smoothly) and `decoder_tested_at`. |
 | `button.pipup_<name>_wake_screen` | Turns the screen on and ends the screensaver. |
 | `button.pipup_<name>_dismiss_popups` | Closes every popup. |
 
@@ -266,7 +280,7 @@ The device page shows the PiPup version and the TV model.
 
 | Event | Fired when | Data |
 |---|---|---|
-| `pipup_event` | The TV pushes a change (PiPup 0.4.0+) | `device_id`, `entry_id`, `event`, and `popup_id` and `reason` where they apply |
+| `pipup_event` | The TV pushes a change (PiPup 0.4.0+) | `device_id`, `entry_id`, `event`, and `popup_id`, `reason` and `error` where they apply |
 | `pipup_button` | A popup button is pressed | `device_id`, `entry_id`, `popup_id`, `button`, `label` |
 | `pipup_callback` | A popup with buttons is shown or dismissed | `device_id`, `entry_id`, `popup_id`, `event` (`shown`/`dismissed`) |
 
@@ -275,8 +289,10 @@ The device page shows the PiPup version and the TV model.
 - `popup_shown`, `popup_updated`, `popup_removed`, where `reason` is one of:
   - `expired`, `cancelled`, `button` or `back`;
   - `replaced`;
-  - `evicted`, when too many popups were on screen;
-  - `error`, when the media failed fatally;
+  - `evicted`, when too many popups were on screen (see
+    [Several cameras at once](#other-media) for video popups);
+  - `error`, when the media failed fatally; from PiPup 0.6.0, `error` says why, for
+    example `decoder_unavailable` when a video found no free decoder;
   - `service_stopped`;
 - `screen_on`, `screen_off`, `screensaver_started`, `screensaver_stopped`.
 

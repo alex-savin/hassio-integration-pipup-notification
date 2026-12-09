@@ -99,6 +99,20 @@
             "name": "Sunet"
           }
         }
+      },
+      "video_popups": {
+        "name": "Pop-up-uri video simultane",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Test decodoare, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Test decodoare, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Test decodoare efectuat"
+          }
+        }
       }
     },
     "button": {

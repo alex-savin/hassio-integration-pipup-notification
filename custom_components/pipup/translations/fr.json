@@ -99,6 +99,20 @@
             "name": "Son"
           }
         }
+      },
+      "video_popups": {
+        "name": "Pop-ups vidéo simultanés",
+        "state_attributes": {
+          "decoder_test_720p": {
+            "name": "Test des décodeurs, 720p"
+          },
+          "decoder_test_1080p": {
+            "name": "Test des décodeurs, 1080p"
+          },
+          "decoder_tested_at": {
+            "name": "Test des décodeurs effectué"
+          }
+        }
       }
     },
     "button": {
