@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Melding",
-          "description": "Meldingstekst (skjules hvis tom)."
+          "description": "Meldingstekst (skjules hvis tom). {remaining} teller ned til popup-vinduet lukkes (krever PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Knapper",
-          "description": "Opptil 3 knapper som kan styres med fjernkontrollen, hver med en ID og en tekst. Når du trykker på en, utløses hendelsen pipup_button og popup-vinduet lukkes."
+          "description": "Opptil 9 knapper som kan styres med fjernkontrollen, høyst 3 per rad, hver med en ID, en tekst og eventuelt keep_open. Når du trykker på en, utløses hendelsen pipup_button og popup-vinduet lukkes, med mindre knappen holder det åpent. Flere enn 3 knapper og keep_open krever PiPup 0.6.5."
         },
         "button_color": {
           "name": "Knappefarge",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Avslutt skjermsparer",
           "description": "Avslutt TV-ens skjermsparer før popup-vinduet vises (på som standard)."
+        },
+        "buttons_keep_open": {
+          "name": "Knapper holder popup-vinduet åpent",
+          "description": "Et trykk på en knapp utløser hendelsen, og popup-vinduet blir stående på skjermen med kameraet. Knappens egen keep_open går foran. Krever PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Kant til kant",
+          "description": "Med fullskjerm: ingen marg, så mediet når helt ut til skjermkantene. Sjekk først at TV-en viser hele bildet. Krever PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Popup-bredde",
+          "description": "En fast bredde på popup-vinduet i piksler; teksten brytes etter den. Krever PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Klokke",
+          "description": "Tiden som vises for {clock} i tittelen eller meldingen: seconds og eventuelt running (standard true) og max_ahead (standard 6). TV-en teller den opp mellom oppdateringene. Krever PiPup 0.6.5."
         }
       }
     },

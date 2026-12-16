@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Message",
-          "description": "Body text (hidden if empty)."
+          "description": "Body text (hidden if empty). {remaining} counts down to the popup closing (needs PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Buttons",
-          "description": "Up to 3 remote-operable buttons, each with an id and a label. Pressing one fires a pipup_button event and dismisses the popup."
+          "description": "Up to 9 remote-operable buttons, up to 3 a row, each with an id, a label and optionally keep_open. Pressing one fires a pipup_button event and dismisses the popup, unless it keeps it open. More than 3 and keep_open need PiPup 0.6.5."
         },
         "button_color": {
           "name": "Button color",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "End screensaver",
           "description": "End the TV's screensaver before showing the popup (default on)."
+        },
+        "buttons_keep_open": {
+          "name": "Buttons keep the popup open",
+          "description": "A button press fires its event and leaves the popup, and its camera, on screen. A button's own keep_open wins. Needs PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Edge to edge",
+          "description": "With full screen: no margin, so the media reaches the edges of the screen. Check first that your TV shows the whole picture. Needs PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Popup width",
+          "description": "A fixed popup width in pixels; the text wraps to it. Needs PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Clock",
+          "description": "The time shown for {clock} in the title or message: seconds, and optionally running (default true) and max_ahead (default 6). The TV counts it up between updates. Needs PiPup 0.6.5."
         }
       }
     },

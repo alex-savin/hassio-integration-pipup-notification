@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Bericht",
-          "description": "Berichttekst (verborgen als leeg)."
+          "description": "Berichttekst (verborgen als leeg). {remaining} telt af tot de pop-up sluit (vereist PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Knoppen",
-          "description": "Maximaal 3 knoppen die met de afstandsbediening te bedienen zijn, elk met een id en een label. Een druk op een knop activeert een pipup_button-gebeurtenis en sluit de pop-up."
+          "description": "Maximaal 9 knoppen die met de afstandsbediening te bedienen zijn, maximaal 3 per rij, elk met een id, een label en optioneel keep_open. Een druk op een knop activeert een pipup_button-gebeurtenis en sluit de pop-up, tenzij de knop hem open houdt. Meer dan 3 knoppen en keep_open vereisen PiPup 0.6.5."
         },
         "button_color": {
           "name": "Knopkleur",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Screensaver beëindigen",
           "description": "Beëindigt de screensaver van de tv voordat de pop-up wordt getoond (standaard aan)."
+        },
+        "buttons_keep_open": {
+          "name": "Knoppen houden de pop-up open",
+          "description": "Een druk op een knop activeert de gebeurtenis en de pop-up blijft met zijn camera in beeld. De eigen keep_open van een knop gaat voor. Vereist PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Rand tot rand",
+          "description": "Bij volledig scherm: geen marge, zodat de media tot de randen van het scherm reiken. Controleer eerst of je tv het hele beeld toont. Vereist PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Pop-upbreedte",
+          "description": "Een vaste breedte van de pop-up in pixels; de tekst loopt daarbinnen door. Vereist PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Klok",
+          "description": "De tijd voor {clock} in de titel of het bericht: seconds, en optioneel running (standaard true) en max_ahead (standaard 6). De tv telt hem op tussen de updates. Vereist PiPup 0.6.5."
         }
       }
     },

@@ -8,6 +8,7 @@ from custom_components.pipup.payload import (
     UnsupportedByApp,
     build_payload,
     check_supported,
+    keep_open_buttons,
     parse_version,
 )
 
@@ -116,6 +117,36 @@ def test_buttons_pass_through() -> None:
     assert build_payload({"buttons": buttons})["buttons"] == buttons
 
 
+def test_keep_open_buttons_and_new_fields() -> None:
+    payload = build_payload(
+        {
+            "buttons": [
+                {"id": "lights", "label": "Lights"},
+                {"id": "close", "label": "Close", "keep_open": False},
+            ],
+            "buttons_keep_open": True,
+            "edge_to_edge": True,
+            "popup_width": 600,
+            "clock": {"seconds": 754, "max_ahead": 10},
+        }
+    )
+    assert payload == {
+        "buttons": [
+            {"id": "lights", "label": "Lights"},
+            {"id": "close", "label": "Close", "keepOpen": False},
+        ],
+        "buttonsKeepOpen": True,
+        "edgeToEdge": True,
+        "width": 600,
+        "clock": {"seconds": 754, "maxAhead": 10},
+    }
+    assert keep_open_buttons(payload) == {"lights"}
+    # Per button, without the popup-wide default.
+    one = build_payload({"buttons": [{"id": "gate", "label": "Gate", "keep_open": True}, {"id": "x", "label": "X"}]})
+    assert keep_open_buttons(one) == {"gate"}
+    assert keep_open_buttons({"title": "no buttons"}) == set()
+
+
 @pytest.mark.parametrize(
     ("version", "expected"),
     [("0.4.1", (0, 4, 1)), ("1.0.0-beta.1", (1, 0, 0)), (None, None), ("dev", None), (3, None)],
@@ -136,6 +167,17 @@ def test_parse_version(version, expected) -> None:
         ({"media": {"grid": {"items": []}}}, "0.5.0", True),
         # Unknown keys are ignored by older apps, so they are never gated.
         ({"fullscreen": True, "opacity": 0.5}, "0.3.0", True),
+        ({"edgeToEdge": True, "width": 600}, "0.6.4", True),
+        # ...except where an older app would silently get the popup wrong (0.6.5).
+        ({"buttons": [{"id": str(i), "label": "b"} for i in range(4)]}, "0.6.4", False),
+        ({"buttons": [{"id": str(i), "label": "b"} for i in range(3)]}, "0.6.4", True),
+        ({"buttons": [{"id": "a", "label": "A", "keepOpen": True}]}, "0.6.4", False),
+        ({"buttons": [{"id": "a", "label": "A"}], "buttonsKeepOpen": True}, "0.6.4", False),
+        ({"buttons": [{"id": "a", "label": "A"}], "buttonsKeepOpen": False}, "0.6.4", True),
+        ({"clock": {"seconds": 1}}, "0.6.4", False),
+        ({"message": "Closing in {remaining}"}, "0.6.4", False),
+        ({"title": "Run {clock}"}, "0.6.4", False),
+        ({"buttons": [{"id": str(i), "label": "b"} for i in range(9)], "clock": {"seconds": 1}}, "0.6.5", True),
         # An unknown version (TV not reached yet) is not gated.
         ({"position": 8, "media": {"grid": {}}}, None, True),
     ],

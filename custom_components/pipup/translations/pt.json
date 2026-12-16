@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Mensagem",
-          "description": "Texto da mensagem (oculto se vazio)."
+          "description": "Texto da mensagem (oculto se vazio). {remaining} faz a contagem decrescente até o pop-up fechar (requer o PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Botões",
-          "description": "Até 3 botões utilizáveis com o telecomando, cada um com um ID e uma etiqueta. Ao premir um, é disparado o evento pipup_button e o pop-up fecha-se."
+          "description": "Até 9 botões utilizáveis com o telecomando, até 3 por linha, cada um com um ID, uma etiqueta e, opcionalmente, keep_open. Ao premir um, é disparado o evento pipup_button e o pop-up fecha-se, a não ser que o botão o mantenha aberto. Mais de 3 botões e keep_open requerem o PiPup 0.6.5."
         },
         "button_color": {
           "name": "Cor dos botões",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Terminar protetor de ecrã",
           "description": "Termina o protetor de ecrã da TV antes de mostrar o pop-up (ativado por predefinição)."
+        },
+        "buttons_keep_open": {
+          "name": "Os botões mantêm o pop-up aberto",
+          "description": "Premir um botão dispara o respetivo evento e o pop-up, com a câmara, fica no ecrã. O keep_open do próprio botão prevalece. Requer o PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "De margem a margem",
+          "description": "Com ecrã inteiro: sem margem, pelo que o conteúdo chega às extremidades do ecrã. Verifique primeiro se o televisor mostra a imagem completa. Requer o PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Largura do pop-up",
+          "description": "Uma largura fixa do pop-up em píxeis; o texto ajusta-se a ela. Requer o PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Relógio",
+          "description": "O tempo mostrado em {clock} no título ou na mensagem: seconds e, opcionalmente, running (predefinição true) e max_ahead (predefinição 6). O televisor vai-o avançando entre atualizações. Requer o PiPup 0.6.5."
         }
       }
     },

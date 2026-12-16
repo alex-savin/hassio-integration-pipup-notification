@@ -43,6 +43,17 @@ send:
     fullscreen:
       selector:
         boolean:
+    edge_to_edge:
+      selector:
+        boolean:
+    popup_width:
+      example: 600
+      selector:
+        number:
+          min: 100
+          max: 3840
+          unit_of_measurement: px
+          mode: box
     opacity:
       example: 0.9
       selector:
@@ -233,7 +244,14 @@ send:
       selector:
         text:
     buttons:
-      example: '[{"id": "unlock", "label": "Open the door"}, {"id": "ignore", "label": "Dismiss"}]'
+      example: '[{"id": "lights", "label": "Lights", "keep_open": true}, {"id": "unlock", "label": "Open the door"}, {"id": "ignore", "label": "Dismiss"}]'
+      selector:
+        object:
+    buttons_keep_open:
+      selector:
+        boolean:
+    clock:
+      example: '{"seconds": 754, "running": true}'
       selector:
         object:
     button_color:

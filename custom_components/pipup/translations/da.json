@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Besked",
-          "description": "Beskedtekst (skjult, hvis tom)."
+          "description": "Beskedtekst (skjult, hvis tom). {remaining} tæller ned til pop-up'en lukker (kræver PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Knapper",
-          "description": "Op til 3 knapper, der kan betjenes med fjernbetjeningen, hver med et id og en etiket. Et tryk på en knap udløser en pipup_button-hændelse og lukker pop-up'en."
+          "description": "Op til 9 knapper, der kan betjenes med fjernbetjeningen, højst 3 pr. række, hver med et id, en etiket og eventuelt keep_open. Et tryk på en knap udløser en pipup_button-hændelse og lukker pop-up'en, medmindre knappen holder den åben. Mere end 3 knapper og keep_open kræver PiPup 0.6.5."
         },
         "button_color": {
           "name": "Knapfarve",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Afslut pauseskærm",
           "description": "Afslutter tv'ets pauseskærm, før pop-up'en vises (slået til som standard)."
+        },
+        "buttons_keep_open": {
+          "name": "Knapper holder pop-up'en åben",
+          "description": "Et tryk på en knap udløser dens hændelse, og pop-up'en og dens kamera bliver på skærmen. Knappens egen keep_open går forud. Kræver PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Kant til kant",
+          "description": "Med fuld skærm: ingen margen, så mediet når helt ud til skærmens kanter. Tjek først, at dit tv viser hele billedet. Kræver PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Pop-up-bredde",
+          "description": "En fast bredde for pop-up'en i pixels; teksten ombrydes efter den. Kræver PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Ur",
+          "description": "Tiden, der vises for {clock} i titlen eller beskeden: seconds og eventuelt running (standard true) og max_ahead (standard 6). Tv'et tæller den op mellem opdateringerne. Kræver PiPup 0.6.5."
         }
       }
     },

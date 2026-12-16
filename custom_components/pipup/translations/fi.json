@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Viesti",
-          "description": "Viestin teksti (piilotetaan, jos tyhjä)."
+          "description": "Viestin teksti (piilotetaan, jos tyhjä). {remaining} laskee aikaa ponnahdusikkunan sulkeutumiseen (edellyttää PiPup 0.6.5 -versiota)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Painikkeet",
-          "description": "Enintään 3 kaukosäätimellä käytettävää painiketta, joilla kullakin on ID ja nimike. Painikkeen painaminen laukaisee pipup_button-tapahtuman ja sulkee ponnahdusikkunan."
+          "description": "Enintään 9 kaukosäätimellä käytettävää painiketta, enintään 3 rivillä, joilla kullakin on ID, nimike ja valinnaisesti keep_open. Painikkeen painaminen laukaisee pipup_button-tapahtuman ja sulkee ponnahdusikkunan, ellei painike pidä sitä auki. Yli 3 painiketta ja keep_open edellyttävät PiPup 0.6.5 -versiota."
         },
         "button_color": {
           "name": "Painikkeen väri",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Lopeta näytönsäästäjä",
           "description": "Lopettaa TV:n näytönsäästäjän ennen ponnahdusikkunan näyttämistä (oletuksena päällä)."
+        },
+        "buttons_keep_open": {
+          "name": "Painikkeet pitävät ikkunan auki",
+          "description": "Painikkeen painaminen laukaisee sen tapahtuman, ja ponnahdusikkuna kameroineen jää näytölle. Painikkeen oma keep_open menee edelle. Edellyttää PiPup 0.6.5 -versiota."
+        },
+        "edge_to_edge": {
+          "name": "Reunasta reunaan",
+          "description": "Koko näytöllä: ei reunusta, joten media ulottuu näytön reunoihin asti. Tarkista ensin, että televisio näyttää koko kuvan. Edellyttää PiPup 0.6.5 -versiota."
+        },
+        "popup_width": {
+          "name": "Ikkunan leveys",
+          "description": "Ponnahdusikkunan kiinteä leveys pikseleinä; teksti rivittyy sen mukaan. Edellyttää PiPup 0.6.5 -versiota."
+        },
+        "clock": {
+          "name": "Kello",
+          "description": "Otsikossa tai viestissä {clock}-kohdan aika: seconds ja valinnaisesti running (oletus true) ja max_ahead (oletus 6). Televisio laskee sitä eteenpäin päivitysten välillä. Edellyttää PiPup 0.6.5 -versiota."
         }
       }
     },

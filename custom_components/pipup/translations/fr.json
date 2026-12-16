@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Message",
-          "description": "Texte du message (masqué s'il est vide)."
+          "description": "Texte du message (masqué s'il est vide). {remaining} affiche le compte à rebours jusqu'à la fermeture du pop-up (nécessite PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Boutons",
-          "description": "Jusqu'à 3 boutons utilisables à la télécommande, chacun avec un ID et un libellé. Appuyer sur l'un d'eux déclenche un événement pipup_button et ferme le pop-up."
+          "description": "Jusqu'à 9 boutons utilisables à la télécommande, 3 par ligne au plus, chacun avec un ID, un libellé et éventuellement keep_open. Appuyer sur l'un d'eux déclenche un événement pipup_button et ferme le pop-up, sauf si le bouton le garde ouvert. Plus de 3 boutons et keep_open nécessitent PiPup 0.6.5."
         },
         "button_color": {
           "name": "Couleur des boutons",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Arrêter l'économiseur d'écran",
           "description": "Arrête l'économiseur d'écran de la TV avant d'afficher le pop-up (activé par défaut)."
+        },
+        "buttons_keep_open": {
+          "name": "Les boutons gardent le pop-up ouvert",
+          "description": "Un appui sur un bouton déclenche son événement et le pop-up reste à l'écran avec sa caméra. Le keep_open propre à un bouton l'emporte. Nécessite PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Bord à bord",
+          "description": "En plein écran : sans marge, le média va jusqu'aux bords de l'écran. Vérifiez d'abord que votre téléviseur affiche l'image entière. Nécessite PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Largeur du pop-up",
+          "description": "Une largeur fixe du pop-up en pixels ; le texte s'y adapte. Nécessite PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Horloge",
+          "description": "L'heure affichée pour {clock} dans le titre ou le message : seconds, et éventuellement running (true par défaut) et max_ahead (6 par défaut). Le téléviseur la fait avancer entre les mises à jour. Nécessite PiPup 0.6.5."
         }
       }
     },
