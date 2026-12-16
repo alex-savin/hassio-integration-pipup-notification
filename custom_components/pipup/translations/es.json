@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Mensaje",
-          "description": "Texto del mensaje (se oculta si está vacío)."
+          "description": "Texto del mensaje (se oculta si está vacío). {remaining} cuenta atrás hasta que se cierra la ventana emergente (requiere PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Botones",
-          "description": "Hasta 3 botones manejables con el mando a distancia, cada uno con un ID y una etiqueta. Al pulsar uno se lanza un evento pipup_button y se cierra la ventana emergente."
+          "description": "Hasta 9 botones manejables con el mando a distancia, hasta 3 por fila, cada uno con un ID, una etiqueta y opcionalmente keep_open. Al pulsar uno se lanza un evento pipup_button y se cierra la ventana emergente, salvo que el botón la mantenga abierta. Más de 3 botones y keep_open requieren PiPup 0.6.5."
         },
         "button_color": {
           "name": "Color de los botones",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Finalizar salvapantallas",
           "description": "Finaliza el salvapantallas de la TV antes de mostrar la ventana emergente (activado por defecto)."
+        },
+        "buttons_keep_open": {
+          "name": "Los botones mantienen la ventana abierta",
+          "description": "Al pulsar un botón se lanza su evento y la ventana emergente, con su cámara, sigue en pantalla. El keep_open propio de un botón tiene prioridad. Requiere PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "De borde a borde",
+          "description": "Con pantalla completa: sin margen, de modo que el contenido llega a los bordes de la pantalla. Comprueba antes que tu televisor muestra la imagen completa. Requiere PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Ancho de la ventana",
+          "description": "Un ancho fijo de la ventana emergente en píxeles; el texto se ajusta a él. Requiere PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Reloj",
+          "description": "La hora que se muestra para {clock} en el título o el mensaje: seconds y opcionalmente running (por defecto true) y max_ahead (por defecto 6). El televisor la va sumando entre actualizaciones. Requiere PiPup 0.6.5."
         }
       }
     },

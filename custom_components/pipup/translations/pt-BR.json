@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Mensagem",
-          "description": "Texto da mensagem (oculto quando vazio)."
+          "description": "Texto da mensagem (oculto quando vazio). {remaining} faz a contagem regressiva até o pop-up fechar (exige o PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Botões",
-          "description": "Até 3 botões controláveis pelo controle remoto, cada um com um ID e um rótulo. Pressionar um botão dispara o evento pipup_button e fecha o pop-up."
+          "description": "Até 9 botões controláveis pelo controle remoto, até 3 por linha, cada um com um ID, um rótulo e, opcionalmente, keep_open. Pressionar um botão dispara o evento pipup_button e fecha o pop-up, a menos que o botão o mantenha aberto. Mais de 3 botões e keep_open exigem o PiPup 0.6.5."
         },
         "button_color": {
           "name": "Cor dos botões",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Encerrar protetor de tela",
           "description": "Encerra o protetor de tela da TV antes de mostrar o pop-up (ligado por padrão)."
+        },
+        "buttons_keep_open": {
+          "name": "Botões mantêm o pop-up aberto",
+          "description": "Pressionar um botão dispara o evento dele e o pop-up, com a câmera, continua na tela. O keep_open do próprio botão tem prioridade. Exige o PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "De borda a borda",
+          "description": "Com tela cheia: sem margem, então a mídia vai até as bordas da tela. Confira antes se a sua TV mostra a imagem inteira. Exige o PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Largura do pop-up",
+          "description": "Uma largura fixa do pop-up em pixels; o texto quebra de acordo com ela. Exige o PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Relógio",
+          "description": "O tempo exibido em {clock} no título ou na mensagem: seconds e, opcionalmente, running (padrão true) e max_ahead (padrão 6). A TV avança o tempo entre as atualizações. Exige o PiPup 0.6.5."
         }
       }
     },

@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Wiadomość",
-          "description": "Treść wiadomości (ukryta, jeśli pusta)."
+          "description": "Treść wiadomości (ukryta, jeśli pusta). {remaining} odlicza czas do zamknięcia okienka (wymaga PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Przyciski",
-          "description": "Do 3 przycisków obsługiwanych pilotem, każdy z ID i etykietą. Naciśnięcie przycisku wywołuje zdarzenie pipup_button i zamyka okienko."
+          "description": "Do 9 przycisków obsługiwanych pilotem, najwyżej 3 w rzędzie, każdy z ID, etykietą i opcjonalnie keep_open. Naciśnięcie przycisku wywołuje zdarzenie pipup_button i zamyka okienko, chyba że przycisk pozostawia je otwarte. Więcej niż 3 przyciski i keep_open wymagają PiPup 0.6.5."
         },
         "button_color": {
           "name": "Kolor przycisków",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Zakończ wygaszacz ekranu",
           "description": "Kończy wygaszacz ekranu telewizora przed pokazaniem okienka (domyślnie włączone)."
+        },
+        "buttons_keep_open": {
+          "name": "Przyciski nie zamykają okienka",
+          "description": "Naciśnięcie przycisku wywołuje jego zdarzenie, a okienko wraz z kamerą zostaje na ekranie. Własne keep_open przycisku ma pierwszeństwo. Wymaga PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Od krawędzi do krawędzi",
+          "description": "Przy pełnym ekranie: bez marginesu, więc multimedia sięgają krawędzi ekranu. Najpierw sprawdź, czy telewizor pokazuje cały obraz. Wymaga PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Szerokość okienka",
+          "description": "Stała szerokość okienka w pikselach; tekst zawija się do niej. Wymaga PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Zegar",
+          "description": "Czas pokazywany w miejscu {clock} w tytule lub wiadomości: seconds oraz opcjonalnie running (domyślnie true) i max_ahead (domyślnie 6). Telewizor odlicza go w górę między aktualizacjami. Wymaga PiPup 0.6.5."
         }
       }
     },

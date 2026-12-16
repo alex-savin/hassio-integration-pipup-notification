@@ -46,6 +46,26 @@ async def test_button_event_comes_from_the_record(hass: HomeAssistant) -> None:
     ]
 
 
+async def test_keep_open_buttons_can_be_pressed_again(hass: HomeAssistant) -> None:
+    events = async_capture_events(hass, EVENT_BUTTON)
+    token = issue_token(
+        hass,
+        entry_id="entry1",
+        device_id="dev1",
+        popup_id="drive",
+        buttons=[{"id": "lights", "label": "Lights"}, {"id": "gate", "label": "Gate"}, {"id": "close", "label": "Close"}],
+        duration=0,
+        keep_open={"lights", "gate"},
+    )
+    for button in ("lights", "gate", "lights"):
+        assert handle_callback(hass, "entry1", token, {"event": "button", "button": button})
+    # A button that closes the popup is the last press the token accepts.
+    assert handle_callback(hass, "entry1", token, {"event": "button", "button": "close"})
+    assert not handle_callback(hass, "entry1", token, {"event": "button", "button": "lights"})
+    await hass.async_block_till_done()
+    assert [e.data["button"] for e in events] == ["lights", "gate", "lights", "close"]
+
+
 async def test_one_press_per_popup(hass: HomeAssistant) -> None:
     token = _issue(hass)
     assert handle_callback(hass, "entry1", token, {"event": "button", "button": "unlock"})

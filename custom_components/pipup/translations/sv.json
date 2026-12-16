@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Meddelande",
-          "description": "Meddelandetext (döljs om tom)."
+          "description": "Meddelandetext (döljs om tom). {remaining} räknar ned tills popupen stängs (kräver PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Knappar",
-          "description": "Upp till 3 knappar som styrs med fjärrkontrollen, var och en med ett ID och en text. När du trycker på en knapp utlöses händelsen pipup_button och popupen stängs."
+          "description": "Upp till 9 knappar som styrs med fjärrkontrollen, högst 3 per rad, var och en med ett ID, en text och valfritt keep_open. När du trycker på en knapp utlöses händelsen pipup_button och popupen stängs, om inte knappen håller den öppen. Fler än 3 knappar och keep_open kräver PiPup 0.6.5."
         },
         "button_color": {
           "name": "Knappfärg",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Avsluta skärmsläckare",
           "description": "Avsluta TV:ns skärmsläckare innan popupen visas (på som standard)."
+        },
+        "buttons_keep_open": {
+          "name": "Knappar håller popupen öppen",
+          "description": "Ett tryck på en knapp utlöser dess händelse och popupen stannar kvar på skärmen med sin kamera. Knappens egen keep_open går före. Kräver PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Kant till kant",
+          "description": "Med helskärm: ingen marginal, så mediet når ända ut till skärmens kanter. Kontrollera först att tv:n visar hela bilden. Kräver PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Popupbredd",
+          "description": "En fast bredd på popupen i pixlar; texten radbryts efter den. Kräver PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Klocka",
+          "description": "Tiden som visas för {clock} i rubriken eller meddelandet: seconds och valfritt running (standard true) och max_ahead (standard 6). Tv:n räknar upp den mellan uppdateringarna. Kräver PiPup 0.6.5."
         }
       }
     },

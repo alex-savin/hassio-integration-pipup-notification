@@ -37,7 +37,7 @@ from .const import (
     MANUFACTURER,
     MODEL,
 )
-from .payload import UnsupportedByApp, build_payload, check_supported
+from .payload import UnsupportedByApp, build_payload, check_supported, keep_open_buttons
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -64,6 +64,8 @@ SEND_SCHEMA = {
     vol.Optional("duration"): vol.Coerce(int),
     vol.Optional("position"): vol.All(vol.Coerce(int), vol.Range(min=0, max=8)),
     vol.Optional("fullscreen"): cv.boolean,
+    vol.Optional("edge_to_edge"): cv.boolean,
+    vol.Optional("popup_width"): vol.All(vol.Coerce(int), vol.Range(min=100, max=3840)),
     vol.Optional("opacity"): _UNIT,
     vol.Optional("tts"): cv.string,
     vol.Optional("tts_language"): cv.string,
@@ -113,8 +115,22 @@ SEND_SCHEMA = {
     vol.Optional("callback"): cv.string,
     vol.Optional("buttons"): vol.All(
         cv.ensure_list,
-        [{vol.Required("id"): cv.string, vol.Required("label"): cv.string}],
-        vol.Length(max=3),
+        [
+            {
+                vol.Required("id"): cv.string,
+                vol.Required("label"): cv.string,
+                vol.Optional("keep_open"): cv.boolean,
+            }
+        ],
+        vol.Length(max=9),
+    ),
+    vol.Optional("buttons_keep_open"): cv.boolean,
+    vol.Optional("clock"): vol.Schema(
+        {
+            vol.Required("seconds"): vol.All(vol.Coerce(int), vol.Range(min=0, max=359999)),
+            vol.Optional("running"): cv.boolean,
+            vol.Optional("max_ahead"): vol.All(vol.Coerce(int), vol.Range(min=0, max=3600)),
+        }
     ),
     vol.Optional("button_color"): _COLOR,
     vol.Optional("button_text_color"): _COLOR,
@@ -237,6 +253,7 @@ class PipupNotifyEntity(NotifyEntity):
             popup_id=popup_id,
             buttons=payload["buttons"],
             duration=duration,
+            keep_open=keep_open_buttons(payload),
         )
         path = webhook.async_generate_path(self._entry.data[CONF_CALLBACK_WEBHOOK_ID])
         payload["callback"] = f"{base}{path}?token={token}"

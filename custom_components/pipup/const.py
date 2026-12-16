@@ -57,6 +57,10 @@ APP_VERSION_POSITIONS_5_8 = (0, 4, 0)
 APP_VERSION_WHEP = (0, 4, 0)
 APP_VERSION_PUSH = (0, 4, 0)
 APP_VERSION_GRID = (0, 5, 0)
+# Keep-open buttons, more than three buttons, `clock` and the {remaining}/{clock} placeholders. An
+# older app would drop buttons after the third, close the popup on every press, or show the
+# placeholders as text, so these are refused there rather than silently misbehaving.
+APP_VERSION_LIVE_POPUPS = (0, 6, 5)
 
 # Camera modes for pipup.send's camera_entity.
 CAMERA_MODE_MJPEG = "mjpeg"
@@ -100,4 +104,7 @@ FIELD_MAP: dict[str, str] = {
     "opacity": "opacity",
     "dismiss_screensaver": "dismissScreensaver",
     "fullscreen": "fullscreen",
+    "edge_to_edge": "edgeToEdge",
+    "popup_width": "width",
+    "buttons_keep_open": "buttonsKeepOpen",
 }

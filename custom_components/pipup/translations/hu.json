@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Üzenet",
-          "description": "Az üzenet szövege (üres esetén rejtett)."
+          "description": "Az üzenet szövege (üres esetén rejtett). A {remaining} visszaszámol az ablak bezárásáig (PiPup 0.6.5 szükséges)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Gombok",
-          "description": "Legfeljebb 3 távirányítóval kezelhető gomb, mindegyik azonosítóval és felirattal. A gomb megnyomása pipup_button eseményt vált ki, és bezárja az ablakot."
+          "description": "Legfeljebb 9 távirányítóval kezelhető gomb, soronként legfeljebb 3, mindegyik azonosítóval, felirattal és opcionálisan keep_open beállítással. A gomb megnyomása pipup_button eseményt vált ki, és bezárja az ablakot, hacsak a gomb nem tartja nyitva. 3-nál több gombhoz és a keep_open beállításhoz PiPup 0.6.5 szükséges."
         },
         "button_color": {
           "name": "Gombok színe",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Képernyővédő leállítása",
           "description": "Az ablak megjelenítése előtt leállítja a TV képernyővédőjét (alapértelmezés szerint be van kapcsolva)."
+        },
+        "buttons_keep_open": {
+          "name": "A gombok nyitva tartják az ablakot",
+          "description": "A gomb megnyomása kiváltja az eseményét, az ablak pedig a kamerával együtt a képernyőn marad. A gomb saját keep_open beállítása az erősebb. PiPup 0.6.5 szükséges."
+        },
+        "edge_to_edge": {
+          "name": "Széltől szélig",
+          "description": "Teljes képernyőn: margó nélkül, így a média a képernyő széléig ér. Előbb ellenőrizze, hogy a tévé a teljes képet mutatja. PiPup 0.6.5 szükséges."
+        },
+        "popup_width": {
+          "name": "Ablak szélessége",
+          "description": "Az ablak rögzített szélessége pixelben; a szöveg ehhez igazodva törik. PiPup 0.6.5 szükséges."
+        },
+        "clock": {
+          "name": "Óra",
+          "description": "A címben vagy az üzenetben a {clock} helyén megjelenő idő: seconds, valamint opcionálisan running (alapértelmezés: true) és max_ahead (alapértelmezés: 6). A tévé a frissítések között tovább számolja. PiPup 0.6.5 szükséges."
         }
       }
     },

@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Mesaj",
-          "description": "Textul mesajului (ascuns dacă este gol)."
+          "description": "Textul mesajului (ascuns dacă este gol). {remaining} numără invers până la închiderea pop-up-ului (necesită PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Butoane",
-          "description": "Până la 3 butoane care pot fi acționate de la telecomandă, fiecare cu un ID și o etichetă. Apăsarea unuia declanșează evenimentul pipup_button și închide pop-up-ul."
+          "description": "Până la 9 butoane care pot fi acționate de la telecomandă, cel mult 3 pe rând, fiecare cu un ID, o etichetă și opțional keep_open. Apăsarea unuia declanșează evenimentul pipup_button și închide pop-up-ul, cu excepția cazului în care butonul îl ține deschis. Mai mult de 3 butoane și keep_open necesită PiPup 0.6.5."
         },
         "button_color": {
           "name": "Culoare butoane",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Oprire economizor de ecran",
           "description": "Oprește economizorul de ecran al TV-ului înainte de a afișa pop-up-ul (implicit activat)."
+        },
+        "buttons_keep_open": {
+          "name": "Butoanele țin pop-up-ul deschis",
+          "description": "Apăsarea unui buton îi declanșează evenimentul, iar pop-up-ul, cu camera sa, rămâne pe ecran. Are prioritate keep_open al fiecărui buton. Necesită PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "De la margine la margine",
+          "description": "Pe ecran complet: fără margine, astfel încât conținutul media ajunge până la marginile ecranului. Verificați mai întâi că televizorul afișează imaginea întreagă. Necesită PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Lățimea pop-up-ului",
+          "description": "O lățime fixă a pop-up-ului în pixeli; textul se încadrează în ea. Necesită PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Ceas",
+          "description": "Timpul afișat pentru {clock} în titlu sau în mesaj: seconds și opțional running (implicit true) și max_ahead (implicit 6). Televizorul îl avansează între actualizări. Necesită PiPup 0.6.5."
         }
       }
     },

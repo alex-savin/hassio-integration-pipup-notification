@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Zpráva",
-          "description": "Text zprávy (při prázdné hodnotě se skryje)."
+          "description": "Text zprávy (při prázdné hodnotě se skryje). {remaining} odpočítává čas do zavření okna (vyžaduje PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Tlačítka",
-          "description": "Až 3 tlačítka ovladatelná dálkovým ovladačem, každé s ID a popiskem. Stisknutí tlačítka spustí událost pipup_button a zavře okno."
+          "description": "Až 9 tlačítek ovladatelných dálkovým ovladačem, nejvýše 3 v řadě, každé s ID, popiskem a volitelně keep_open. Stisknutí tlačítka spustí událost pipup_button a zavře okno, pokud ho tlačítko nenechá otevřené. Více než 3 tlačítka a keep_open vyžadují PiPup 0.6.5."
         },
         "button_color": {
           "name": "Barva tlačítek",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Ukončit spořič obrazovky",
           "description": "Před zobrazením okna ukončí spořič obrazovky televize (ve výchozím stavu zapnuto)."
+        },
+        "buttons_keep_open": {
+          "name": "Tlačítka nechají okno otevřené",
+          "description": "Stisknutí tlačítka spustí jeho událost a okno i s kamerou zůstane na obrazovce. Vlastní keep_open tlačítka má přednost. Vyžaduje PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Od okraje k okraji",
+          "description": "U celé obrazovky: bez okraje, takže média sahají až k okrajům obrazovky. Nejprve ověřte, že televizor zobrazuje celý obraz. Vyžaduje PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Šířka okna",
+          "description": "Pevná šířka okna v pixelech; text se zalomí podle ní. Vyžaduje PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Hodiny",
+          "description": "Čas zobrazený za {clock} v nadpisu nebo zprávě: seconds, volitelně running (výchozí true) a max_ahead (výchozí 6). Televizor ho mezi aktualizacemi přičítá. Vyžaduje PiPup 0.6.5."
         }
       }
     },

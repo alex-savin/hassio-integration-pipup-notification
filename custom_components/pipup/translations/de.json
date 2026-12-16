@@ -135,7 +135,7 @@
         },
         "message": {
           "name": "Nachricht",
-          "description": "Nachrichtentext (ausgeblendet, wenn leer)."
+          "description": "Nachrichtentext (ausgeblendet, wenn leer). {remaining} zählt bis zum Schließen des Pop-ups herunter (erfordert PiPup 0.6.5)."
         },
         "id": {
           "name": "ID",
@@ -219,7 +219,7 @@
         },
         "buttons": {
           "name": "Schaltflächen",
-          "description": "Bis zu 3 mit der Fernbedienung bedienbare Schaltflächen, jeweils mit einer ID und einer Beschriftung. Beim Drücken wird ein pipup_button-Ereignis ausgelöst und das Pop-up geschlossen."
+          "description": "Bis zu 9 mit der Fernbedienung bedienbare Schaltflächen, bis zu 3 pro Reihe, jeweils mit einer ID, einer Beschriftung und optional keep_open. Beim Drücken wird ein pipup_button-Ereignis ausgelöst und das Pop-up geschlossen, sofern die Schaltfläche es nicht offen hält. Mehr als 3 Schaltflächen und keep_open erfordern PiPup 0.6.5."
         },
         "button_color": {
           "name": "Schaltflächenfarbe",
@@ -332,6 +332,22 @@
         "dismiss_screensaver": {
           "name": "Bildschirmschoner beenden",
           "description": "Beendet den Bildschirmschoner des TVs, bevor das Pop-up angezeigt wird (standardmäßig an)."
+        },
+        "buttons_keep_open": {
+          "name": "Schaltflächen halten das Pop-up offen",
+          "description": "Ein Druck auf eine Schaltfläche löst ihr Ereignis aus, und das Pop-up bleibt mit seiner Kamera auf dem Bildschirm. Das keep_open einer Schaltfläche hat Vorrang. Erfordert PiPup 0.6.5."
+        },
+        "edge_to_edge": {
+          "name": "Randlos",
+          "description": "Bei Vollbild: kein Rand, sodass die Medien bis an die Bildschirmränder reichen. Prüfe zuerst, ob dein Fernseher das ganze Bild zeigt. Erfordert PiPup 0.6.5."
+        },
+        "popup_width": {
+          "name": "Pop-up-Breite",
+          "description": "Eine feste Breite des Pop-ups in Pixeln; der Text wird daran umbrochen. Erfordert PiPup 0.6.5."
+        },
+        "clock": {
+          "name": "Uhr",
+          "description": "Die Zeit für {clock} im Titel oder in der Nachricht: seconds, optional running (Standard true) und max_ahead (Standard 6). Der Fernseher zählt sie zwischen den Aktualisierungen hoch. Erfordert PiPup 0.6.5."
         }
       }
     },

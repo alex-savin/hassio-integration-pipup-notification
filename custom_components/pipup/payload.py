@@ -10,6 +10,7 @@ from typing import Any
 
 from .const import (
     APP_VERSION_GRID,
+    APP_VERSION_LIVE_POPUPS,
     APP_VERSION_POSITIONS_5_8,
     APP_VERSION_WHEP,
     FIELD_MAP,
@@ -38,6 +39,12 @@ _MEDIA_SOURCES: tuple[tuple[str, str], ...] = (
 )
 
 _VERSION_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)")
+
+# Placeholders in title/message that the app fills in while the popup is on screen (0.6.5).
+_LIVE_TEXT = ("{remaining}", "{clock}")
+
+# Buttons an app older than 0.6.5 shows; it drops the rest.
+_LEGACY_MAX_BUTTONS = 3
 
 
 class UnsupportedByApp(ValueError):
@@ -75,6 +82,38 @@ def _grid_items(tiles: list[Any]) -> list[dict[str, Any]]:
     return items
 
 
+def _buttons(buttons: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Service buttons -> app buttons: ``keep_open`` becomes ``keepOpen``."""
+    out = []
+    for button in buttons:
+        item = {"id": button["id"], "label": button["label"]}
+        keep_open = button.get("keep_open", button.get("keepOpen"))
+        if keep_open is not None:
+            item["keepOpen"] = bool(keep_open)
+        out.append(item)
+    return out
+
+
+def _clock(clock: dict[str, Any]) -> dict[str, Any]:
+    """Service clock -> app clock: ``max_ahead`` becomes ``maxAhead``."""
+    out: dict[str, Any] = {"seconds": int(clock["seconds"])}
+    if (running := clock.get("running")) is not None:
+        out["running"] = bool(running)
+    if (max_ahead := clock.get("max_ahead", clock.get("maxAhead"))) is not None:
+        out["maxAhead"] = int(max_ahead)
+    return out
+
+
+def keep_open_buttons(payload: dict[str, Any]) -> set[str]:
+    """The ids of the buttons in ``payload`` whose press leaves the popup on screen."""
+    default = bool(payload.get("buttonsKeepOpen", False))
+    return {
+        str(b["id"])
+        for b in payload.get("buttons") or []
+        if b.get("keepOpen", default)
+    }
+
+
 def build_payload(data: dict[str, Any]) -> dict[str, Any]:
     """Map Home Assistant service fields onto the PiPup ``/notify`` JSON body."""
     # "web_height" predates media_height and still works for web pages.
@@ -85,7 +124,9 @@ def build_payload(data: dict[str, Any]) -> dict[str, Any]:
         FIELD_MAP[key]: value for key, value in data.items() if key in FIELD_MAP
     }
     if (buttons := data.get("buttons")) is not None:
-        payload["buttons"] = buttons
+        payload["buttons"] = _buttons(buttons)
+    if (clock := data.get("clock")) is not None:
+        payload["clock"] = _clock(clock)
 
     kind = media_type(data)
     if kind is None:
@@ -106,9 +147,10 @@ def build_payload(data: dict[str, Any]) -> dict[str, Any]:
 def check_supported(payload: dict[str, Any], version: Any) -> None:
     """Raise :class:`UnsupportedByApp` if an app at ``version`` would reject ``payload``.
 
-    Only position ordinals and media types are checked: an older app ignores unknown keys, but an
-    unknown position or media type makes it fail the whole notification. An unknown version (the TV
-    has not answered yet) is not gated; the app's own error then applies.
+    Position ordinals and media types are checked, because an unknown one makes an older app fail
+    the whole notification. So are the 0.6.5 button and live-text features, which an older app would
+    get silently wrong (see ``APP_VERSION_LIVE_POPUPS``). Other new keys are ignored by older apps.
+    An unknown version (the TV has not answered yet) is not gated; the app's own error then applies.
     """
     parsed = parse_version(version)
     if parsed is None:
@@ -118,6 +160,10 @@ def check_supported(payload: dict[str, Any], version: Any) -> None:
         raise UnsupportedByApp(
             f"position {position} needs PiPup {_fmt(APP_VERSION_POSITIONS_5_8)} or newer (the TV runs {version})"
         )
+    if parsed < APP_VERSION_LIVE_POPUPS and (feature := _live_popup_feature(payload)):
+        raise UnsupportedByApp(
+            f"{feature} needs PiPup {_fmt(APP_VERSION_LIVE_POPUPS)} or newer (the TV runs {version})"
+        )
     media = payload.get("media") or {}
     needs = {"whep": APP_VERSION_WHEP, "grid": APP_VERSION_GRID}
     for kind, minimum in needs.items():
@@ -125,6 +171,21 @@ def check_supported(payload: dict[str, Any], version: Any) -> None:
             raise UnsupportedByApp(
                 f"{kind} media needs PiPup {_fmt(minimum)} or newer (the TV runs {version})"
             )
+
+
+def _live_popup_feature(payload: dict[str, Any]) -> str | None:
+    """The first 0.6.5 feature ``payload`` uses that an older app would get wrong, or None."""
+    if len(payload.get("buttons") or []) > _LEGACY_MAX_BUTTONS:
+        return f"more than {_LEGACY_MAX_BUTTONS} buttons"
+    if keep_open_buttons(payload):
+        return "buttons that keep the popup open"
+    if "clock" in payload:
+        return "clock"
+    for key in ("title", "message"):
+        text = payload.get(key)
+        if isinstance(text, str) and any(p in text for p in _LIVE_TEXT):
+            return "{remaining} or {clock} in the " + key
+    return None
 
 
 def _fmt(version: tuple[int, int, int]) -> str:

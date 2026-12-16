@@ -6,8 +6,10 @@ token minted for that one popup. The app POSTs ``{"event": "shown"|"dismissed", 
 
 A token is bound to what Home Assistant showed: the popup id, its buttons and the TV. The fired
 event is built from that record, never from the request body, so a token seen on the network cannot
-be turned into a press of another button, popup or TV. It accepts one button press, ends with the
-popup's ``dismissed`` callback, and expires on its own a while after the popup's duration.
+be turned into a press of another button, popup or TV. It accepts one press of a button that closes
+the popup, and any number of presses of the buttons that keep it open (PiPup 0.6.5: ``keepOpen``, so
+a popup can switch on the lights and then open the gate). It ends with the popup's ``dismissed``
+callback, and expires on its own a while after the popup's duration.
 """
 
 from __future__ import annotations
@@ -44,7 +46,8 @@ class CallbackToken:
     popup_id: str
     buttons: dict[str, str]  # button id -> label
     expires: datetime
-    pressed: bool = field(default=False)
+    keep_open: frozenset[str] = field(default_factory=frozenset)  # ids whose press keeps the popup
+    pressed: bool = field(default=False)  # a button that closes the popup was pressed
 
 
 def token_ttl(duration: int | None) -> timedelta:
@@ -71,6 +74,7 @@ def issue_token(
     popup_id: str,
     buttons: list[dict[str, Any]],
     duration: int | None,
+    keep_open: set[str] | frozenset[str] = frozenset(),
 ) -> str:
     """Mint a token for one popup and remember what it may report. Sweeps expired tokens."""
     tokens = _tokens(hass)
@@ -84,6 +88,7 @@ def issue_token(
         popup_id=popup_id,
         buttons={str(b["id"]): str(b.get("label", "")) for b in buttons},
         expires=now + token_ttl(duration),
+        keep_open=frozenset(keep_open),
     )
     return token
 
@@ -124,7 +129,8 @@ def handle_callback(
                 "already pressed" if record.pressed else f"button {button!r} was not on it",
             )
             return False
-        record.pressed = True
+        if button not in record.keep_open:
+            record.pressed = True
         hass.bus.async_fire(
             EVENT_BUTTON, {**base, "button": button, "label": record.buttons[button]}
         )

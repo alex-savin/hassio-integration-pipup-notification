@@ -32,10 +32,13 @@ automatically**.
     and a **grid of up to 9 cameras**, with a poster image while video starts.
   - **Sound and speech**: text-to-speech with a language, and a built-in chime or
     your own sound with a volume.
-  - **Placement and look**: 9 positions, full screen, opacity, colors, borders,
-    a progress bar, and entrance and exit animations.
-- 🎛️ **Interactive buttons**: a press fires a **`pipup_button`** event. Each popup
-  gets its own one-off token, so a press cannot be forged for another popup or TV.
+  - **Placement and look**: 9 positions, full screen (also edge to edge), a fixed
+    width, opacity, colors, borders, a progress bar, and entrance and exit animations.
+  - **Live text**: `{remaining}` counts down to the popup closing, and `{clock}` shows
+    a running time you send.
+- 🎛️ **Interactive buttons**: up to nine; a press fires a **`pipup_button`** event, and
+  buttons can keep the popup and its camera on screen. Each popup gets its own token,
+  so a press cannot be forged for another popup or TV.
 - 🧹 **`pipup.dismiss`**: close one popup by id, or all of them.
 - 📊 **Entities**:
   - connectivity, screen on or off, and popup on screen;
@@ -63,10 +66,13 @@ automatically**.
 | Push state, positions 5–8, `whep_uri`, `poster_uri`, opacity, sound volume, TTS language, wake screen | 0.4.0 |
 | `grid`, `fullscreen`, `buffer_ms`, `decoder`, `poster_mode`, a wake that reports whether the screen came on | 0.5.0 |
 | Up to 4 video popups at once (a setting on the TV), the video popups sensor, `error` on `pipup_event` | 0.6.0 |
+| More than 3 buttons, `keep_open` / `buttons_keep_open`, `clock`, `{remaining}` and `{clock}` in the text, `popup_width`, `edge_to_edge` | 0.6.5 |
 
 The integration refuses positions 5–8, `whep` and `grid` on older apps, because those
-would make an old app reject the whole notification. Other new options are ignored by
-older apps.
+would make an old app reject the whole notification. It also refuses more than three
+buttons, keep-open buttons, `clock` and the `{remaining}`/`{clock}` placeholders on apps
+older than 0.6.5, which would drop the extra buttons, close the popup on every press or
+show the placeholders as text. Other new options are ignored by older apps.
 
 ## Installation
 
@@ -162,6 +168,10 @@ data:
       poster: "http://192.168.1.10:1984/api/frame.jpeg?src=driveway"
 ```
 
+Full screen keeps a margin at each edge, which TVs that overscan would otherwise cut off.
+With PiPup 0.6.5, `edge_to_edge: true` drops it, so the picture reaches the edges; check
+first that your TV shows the whole picture.
+
 ### Other media
 
 ```yaml
@@ -207,7 +217,8 @@ popup that finds no free decoder is removed with `reason: error` and
 
 ### Buttons
 
-Add up to **three** remote-operable buttons. When a popup has `buttons`, the integration
+Add up to **nine** remote-operable buttons (three a row; more than three needs PiPup
+0.6.5). When a popup has `buttons`, the integration
 points its callback at Home Assistant, so a press fires a **`pipup_button`** event with
 no webhook to set up. Use `duration: 0` to keep the popup up until a button is pressed.
 
@@ -243,11 +254,66 @@ automation:
 
 **OK** activates the focused button; **BACK** dismisses without a press.
 
+**Keep the popup open** (PiPup 0.6.5): with `buttons_keep_open: true` a press fires its
+`pipup_button` event and leaves the popup, and its camera, on screen, so you can switch on
+the lights and open the gate while you watch. The button flashes white to show the press
+went through. A button's own `keep_open` wins, so a "Close" button can still close it.
+
+```yaml
+action: pipup.send
+target:
+  entity_id: notify.pipup_living_room
+data:
+  camera_entity: camera.driveway
+  duration: 120
+  buttons_keep_open: true
+  buttons:
+    - id: lights
+      label: "Lights"
+    - id: gate
+      label: "Open gate"
+    - id: close
+      label: "Close"
+      keep_open: false
+```
+
 > **Security:** each popup with buttons gets its own token in the callback URL. The token
-> accepts one press of a button that was on that popup, and expires with it (sticky
-> popups after 7 days). The event's `popup_id`, `button` and `label` come from what Home
+> accepts presses only of buttons that were on that popup: one press of a button that
+> closes it, any number of the buttons that keep it open. It expires with the popup
+> (sticky popups after 7 days). The event's `popup_id`, `button` and `label` come from what Home
 > Assistant sent, not from the TV's request. The webhook only accepts requests from your
 > local network. For locks and garage doors, also constrain the automation on `device_id`.
+
+### Live text
+
+PiPup 0.6.5 fills in two placeholders in `title` and `message` while the popup is on
+screen. `{remaining}` counts down to the popup closing:
+
+```yaml
+action: pipup.send
+target:
+  entity_id: notify.pipup_living_room
+data:
+  id: garage
+  duration: 30
+  title: "Garage door open"
+  message: "Closing in {remaining}"
+```
+
+`{clock}` shows a time you send in `clock` (`seconds`, and optionally `running` and
+`max_ahead`), which the TV counts up each second. Send it again every few seconds with the
+same `id`: the popup takes the new time without a redraw, and the clock stops by itself
+`max_ahead` seconds (default 6) after the last update.
+
+```yaml
+data:
+  id: treadmill
+  duration: 0
+  position: 5
+  title: "Workout {clock}"
+  clock:
+    seconds: "{{ states('sensor.treadmill_elapsed') | int }}"
+```
 
 ### Close a popup
 

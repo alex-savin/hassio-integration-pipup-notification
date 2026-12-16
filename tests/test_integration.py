@@ -253,6 +253,54 @@ async def test_send_with_buttons_gets_a_per_popup_callback(
     assert resp.status == 403
 
 
+async def test_send_keep_open_buttons_report_every_press(
+    ha_with_url: HomeAssistant,
+    config_entry: MockConfigEntry,
+    tv: AiohttpClientMocker,
+    hass_client_no_auth: ClientSessionGenerator,
+) -> None:
+    hass = ha_with_url
+    tv.clear_requests()
+    tv.get(f"{BASE}/status", json=make_status(version="0.6.5"))
+    tv.post(f"{BASE}/push", json={"status": "ok"})
+    tv.post(f"{BASE}/notify", json={"status": "ok", "id": "x"})
+    await setup_tv(hass, config_entry)
+    await hass.services.async_call(
+        DOMAIN,
+        "send",
+        {
+            "entity_id": NOTIFY,
+            "whep_uri": "http://g/api/webrtc?src=drive",
+            "duration": 0,
+            "buttons_keep_open": True,
+            "popup_width": 800,
+            "buttons": [
+                {"id": "lights", "label": "Lights"},
+                {"id": "gate", "label": "Open gate"},
+                {"id": "close", "label": "Close", "keep_open": False},
+            ],
+        },
+        blocking=True,
+    )
+    payload = _calls(tv, "POST", "/notify")[-1][2]
+    assert payload["buttonsKeepOpen"] is True
+    assert payload["width"] == 800
+    assert payload["buttons"][2] == {"id": "close", "label": "Close", "keepOpen": False}
+
+    callback = urlparse(payload["callback"])
+    url = f"{callback.path}?{callback.query}"
+    events = async_capture_events(hass, EVENT_BUTTON)
+    client = await hass_client_no_auth()
+    for button in ("lights", "gate", "close"):
+        resp = await client.post(url, json={"event": "button", "button": button})
+        assert resp.status == 200
+    # The popup closed with "close": no more presses.
+    resp = await client.post(url, json={"event": "button", "button": "lights"})
+    assert resp.status != 200
+    await hass.async_block_till_done()
+    assert [e.data["button"] for e in events] == ["lights", "gate", "close"]
+
+
 async def test_send_refuses_what_an_old_app_would_reject(
     ha_with_url: HomeAssistant, config_entry: MockConfigEntry, tv: AiohttpClientMocker
 ) -> None:
