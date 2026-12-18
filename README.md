@@ -47,7 +47,11 @@ automatically**.
   - a "Wake screen" and a "Dismiss popups" button.
 - 🛠️ **Repairs**: if the TV loses "display over other apps" (no popup can appear),
   a repair notice shows how to grant it again.
-- 🔐 **Token aware**: supply the device's auth token once and it is stored with the entry.
+- 🔐 **Token aware**: the token is checked when you add the TV and stored with the entry.
+  If the TV later refuses it, or starts asking for one, Home Assistant asks you for the
+  current token.
+- 🔧 **Reconfigure**: change the TV's address, port or token without removing it, so its
+  device, entities and automations stay as they are.
 - 📐 **Blueprints**: an info-card script, and "appliance done" (washer, dryer and so on).
 - 🌐 **Translated** into 17 languages: English, Czech, Danish, Dutch, Finnish, French,
   German, Greek, Hungarian, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil and
@@ -95,6 +99,27 @@ directory and restart.
 - **Manual:** *Settings → Devices & Services → Add Integration → PiPup*, then enter the
   TV's IP address (port defaults to `7979`). Provide the token only if you enabled
   authentication on the device.
+
+### Changing the address, port or token later
+
+On the PiPup entry in *Settings → Devices & Services*, open the ⋮ menu and choose
+**Reconfigure**. You can change the address (an IP address or a hostname), the port and
+the token. Clear the token field to stop sending one. Each change is checked against the
+TV before it is saved, and the TV keeps its device, entities, dashboards and automations.
+An address that leads to a different PiPup TV is refused; add that TV as a new device instead.
+
+**Turning authentication on later.** Set the token in PiPup on the TV. Within a minute Home
+Assistant sees that a token is now needed and shows *Reauthentication required* for the
+PiPup entry. Enter the token there, or use **Reconfigure** right away. When you change the
+token on the TV, Home Assistant asks for the new one the same way, at the latest when the TV
+refuses the next notification.
+
+**Allowed IPs.** If you also restrict PiPup to certain IP addresses, include Home
+Assistant's. Otherwise the TV refuses it, and adding or reconfiguring the TV says so.
+
+**Hostnames.** Without a token, PiPup accepts only an IP address or a local name (such as
+`tv.local`, or a name without dots), as protection against DNS rebinding. With a token any
+hostname works.
 
 ## Usage
 

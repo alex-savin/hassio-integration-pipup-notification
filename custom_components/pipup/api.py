@@ -24,6 +24,14 @@ class PipupAuthError(PipupError):
     """Raised when authentication fails (HTTP 401)."""
 
 
+class PipupForbiddenError(PipupError):
+    """Raised when the TV refuses the request outright (HTTP 403), e.g. Home Assistant's IP is not allowed."""
+
+
+class PipupRateLimitedError(PipupError):
+    """Raised when the TV locked this client out after repeated wrong tokens (HTTP 429)."""
+
+
 class PipupNotSupportedError(PipupError):
     """Raised when the app on the TV is too old for a request (HTTP 404 on a newer endpoint)."""
 
@@ -81,6 +89,19 @@ class PipupClient:
     async def async_status(self) -> dict[str, Any]:
         """Return the JSON status snapshot (version, active, count, authEnabled...)."""
         return await self._request("GET", "/status", auth=False, as_json=True)
+
+    async def async_check_token(self) -> bool:
+        """Whether the TV accepts this client's token (or its lack of one).
+
+        Reads the push settings (``GET /push``), which change nothing but need the token when the TV
+        has one. Raises PipupAuthError when the token is wrong or missing. Returns False when the app
+        is too old to have that endpoint (before 0.4.0), so the token could not be checked.
+        """
+        try:
+            await self._request("GET", "/push", auth=True, newer_endpoint=True)
+        except PipupNotSupportedError:
+            return False
+        return True
 
     async def async_notify(self, payload: dict[str, Any]) -> dict[str, Any]:
         """Show a notification on the TV; returns the app's answer (``{"status", "id"}``)."""
@@ -170,6 +191,13 @@ class PipupClient:
                 )
                 if response.status == 401:
                     raise PipupAuthError("Authentication failed (check the token)")
+                if response.status == 403:
+                    text = await response.text()
+                    raise PipupForbiddenError(f"HTTP 403: {text.strip()}")
+                if response.status == 429:
+                    raise PipupRateLimitedError(
+                        "Too many wrong tokens; the TV accepts none for a minute"
+                    )
                 if response.status == 404 and newer_endpoint:
                     raise PipupNotSupportedError(
                         f"{path} is not supported by this PiPup app version"

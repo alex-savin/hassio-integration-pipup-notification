@@ -8,7 +8,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import PipupConfigEntry
-from .api import PipupError, PipupNotSupportedError
+from .api import PipupAuthError, PipupError, PipupNotSupportedError
 from .entity import PipupEntity
 
 
@@ -36,6 +36,9 @@ class PipupWakeButton(PipupEntity, ButtonEntity):
             raise HomeAssistantError(
                 "Waking the screen needs PiPup 0.4.0 or newer on the TV"
             ) from err
+        except PipupAuthError as err:
+            self.coordinator.async_auth_failed()
+            raise HomeAssistantError(str(err)) from err
         except PipupError as err:
             raise HomeAssistantError(str(err)) from err
         if reached is False:
@@ -57,6 +60,9 @@ class PipupDismissButton(PipupEntity, ButtonEntity):
         """Dismiss all popups."""
         try:
             await self.coordinator.client.async_cancel()
+        except PipupAuthError as err:
+            self.coordinator.async_auth_failed()
+            raise HomeAssistantError(str(err)) from err
         except PipupError as err:
             raise HomeAssistantError(str(err)) from err
         if not self.coordinator.push_active:

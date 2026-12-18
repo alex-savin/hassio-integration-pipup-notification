@@ -17,13 +17,36 @@
         "data": {
           "token": "Token (volitelné)"
         }
+      },
+      "reconfigure": {
+        "title": "Překonfigurovat televizor PiPup",
+        "description": "Změňte, jak se Home Assistant připojuje k {name}. Zařízení, entity a automatizace zůstanou beze změny. Pokud je na televizoru ověřování vypnuté, nechte token prázdný.",
+        "data": {
+          "host": "Hostitel",
+          "port": "Port",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token pro televizor PiPup",
+        "description": "{name} na adrese {host} odmítl token Home Assistantu, nebo ho nově vyžaduje. Zadejte token nastavený v PiPup na televizoru. Pokud jste ověřování vypnuli, nechte pole prázdné.",
+        "data": {
+          "token": "Token"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Na této adrese se nepodařilo připojit k PiPup."
+      "cannot_connect": "Na této adrese se nepodařilo připojit k PiPup.",
+      "invalid_auth": "Televizor token odmítl. Zkontrolujte ho v nastavení PiPup na televizoru.",
+      "forbidden": "Televizor odmítl adresu Home Assistantu. Přidejte IP adresu Home Assistantu mezi povolené IP adresy v PiPup.",
+      "host_refused": "Televizor přijme tento název hostitele jen s tokenem. Použijte jeho IP adresu nebo místní název (například tv.local), nebo v PiPup nastavte token.",
+      "rate_limited": "Příliš mnoho chybných tokenů: televizor minutu žádný nepřijme. Zkuste to za chvíli znovu."
     },
     "abort": {
-      "already_configured": "Tato televize s PiPup je již nastavena."
+      "already_configured": "Tato televize s PiPup je již nastavena.",
+      "reconfigure_successful": "Televizor PiPup byl překonfigurován.",
+      "reauth_successful": "Nový token funguje.",
+      "wrong_device": "Tato adresa patří jinému televizoru PiPup. Přidejte ho raději jako nové zařízení."
     }
   },
   "entity": {

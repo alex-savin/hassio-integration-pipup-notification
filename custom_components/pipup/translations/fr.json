@@ -17,13 +17,36 @@
         "data": {
           "token": "Jeton (facultatif)"
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigurer la TV PiPup",
+        "description": "Modifiez la façon dont Home Assistant joint {name}. Son appareil, ses entités et ses automatisations restent inchangés. Laissez le jeton vide si l'authentification est désactivée sur le téléviseur.",
+        "data": {
+          "host": "Hôte",
+          "port": "Port",
+          "token": "Jeton"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Jeton de la TV PiPup",
+        "description": "{name} à l'adresse {host} a refusé le jeton de Home Assistant ou en demande désormais un. Saisissez le jeton défini dans PiPup sur le téléviseur. Laissez le champ vide si vous avez désactivé l'authentification.",
+        "data": {
+          "token": "Jeton"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Impossible de joindre PiPup à cette adresse."
+      "cannot_connect": "Impossible de joindre PiPup à cette adresse.",
+      "invalid_auth": "Le téléviseur a refusé le jeton. Vérifiez-le dans les paramètres de PiPup sur le téléviseur.",
+      "forbidden": "Le téléviseur a refusé l'adresse de Home Assistant. Ajoutez l'IP de Home Assistant aux IP autorisées de PiPup.",
+      "host_refused": "Le téléviseur n'accepte ce nom d'hôte qu'avec un jeton. Utilisez son adresse IP ou un nom local (comme tv.local), ou définissez un jeton dans PiPup.",
+      "rate_limited": "Trop de jetons erronés : le téléviseur n'en accepte aucun pendant une minute. Réessayez dans un instant."
     },
     "abort": {
-      "already_configured": "Cette TV PiPup est déjà configurée."
+      "already_configured": "Cette TV PiPup est déjà configurée.",
+      "reconfigure_successful": "La TV PiPup a été reconfigurée.",
+      "reauth_successful": "Le nouveau jeton fonctionne.",
+      "wrong_device": "Cette adresse appartient à une autre TV PiPup. Ajoutez-la plutôt comme nouvel appareil."
     }
   },
   "entity": {

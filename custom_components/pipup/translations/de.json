@@ -17,13 +17,36 @@
         "data": {
           "token": "Token (optional)"
         }
+      },
+      "reconfigure": {
+        "title": "PiPup-TV neu konfigurieren",
+        "description": "Ändere, wie Home Assistant {name} erreicht. Gerät, Entitäten und Automationen bleiben erhalten. Lass das Token leer, wenn die Authentifizierung auf dem Fernseher ausgeschaltet ist.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token für den PiPup-TV",
+        "description": "{name} unter {host} hat das Token von Home Assistant abgelehnt oder verlangt jetzt eines. Gib das in PiPup auf dem Fernseher festgelegte Token ein. Lass das Feld leer, wenn du die Authentifizierung ausgeschaltet hast.",
+        "data": {
+          "token": "Token"
+        }
       }
     },
     "error": {
-      "cannot_connect": "PiPup ist unter dieser Adresse nicht erreichbar."
+      "cannot_connect": "PiPup ist unter dieser Adresse nicht erreichbar.",
+      "invalid_auth": "Der Fernseher hat das Token abgelehnt. Prüfe es in den PiPup-Einstellungen auf dem Fernseher.",
+      "forbidden": "Der Fernseher hat die Adresse von Home Assistant abgelehnt. Füge die IP von Home Assistant zu den erlaubten IPs in PiPup hinzu.",
+      "host_refused": "Der Fernseher akzeptiert diesen Hostnamen nur mit einem Token. Verwende seine IP-Adresse oder einen lokalen Namen (etwa tv.local) oder lege in PiPup ein Token fest.",
+      "rate_limited": "Zu viele falsche Tokens: Der Fernseher nimmt eine Minute lang keines an. Versuche es gleich noch einmal."
     },
     "abort": {
-      "already_configured": "Dieser PiPup-TV ist bereits konfiguriert."
+      "already_configured": "Dieser PiPup-TV ist bereits konfiguriert.",
+      "reconfigure_successful": "Der PiPup-TV wurde neu konfiguriert.",
+      "reauth_successful": "Das neue Token funktioniert.",
+      "wrong_device": "Diese Adresse gehört zu einem anderen PiPup-TV. Füge ihn stattdessen als neues Gerät hinzu."
     }
   },
   "entity": {

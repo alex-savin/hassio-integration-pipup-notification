@@ -76,6 +76,7 @@ def config_entry() -> MockConfigEntry:
 def tv(aioclient_mock: AiohttpClientMocker) -> AiohttpClientMocker:
     """The TV's HTTP API with sensible defaults; tests override answers as needed."""
     aioclient_mock.get(f"{BASE}/status", json=make_status())
+    aioclient_mock.get(f"{BASE}/push", json={"enabled": False})
     aioclient_mock.post(f"{BASE}/push", json={"enabled": True})
     aioclient_mock.post(f"{BASE}/notify", json={"status": "ok", "id": "x"})
     aioclient_mock.post(f"{BASE}/cancel", text="ok")
