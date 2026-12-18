@@ -17,13 +17,36 @@
         "data": {
           "token": "Token (optioneel)"
         }
+      },
+      "reconfigure": {
+        "title": "PiPup-tv opnieuw configureren",
+        "description": "Wijzig hoe Home Assistant {name} bereikt. Het apparaat, de entiteiten en de automatiseringen blijven zoals ze zijn. Laat het token leeg als authenticatie op de tv uit staat.",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token voor de PiPup-tv",
+        "description": "{name} op {host} heeft het token van Home Assistant geweigerd of vraagt er nu om. Voer het token in dat in PiPup op de tv is ingesteld. Laat het leeg als je authenticatie hebt uitgezet.",
+        "data": {
+          "token": "Token"
+        }
       }
     },
     "error": {
-      "cannot_connect": "PiPup is op dat adres niet bereikbaar."
+      "cannot_connect": "PiPup is op dat adres niet bereikbaar.",
+      "invalid_auth": "De tv heeft het token geweigerd. Controleer het in de PiPup-instellingen op de tv.",
+      "forbidden": "De tv heeft het adres van Home Assistant geweigerd. Voeg het IP-adres van Home Assistant toe aan de toegestane IP-adressen van PiPup.",
+      "host_refused": "De tv accepteert deze hostnaam alleen met een token. Gebruik het IP-adres of een lokale naam (zoals tv.local), of stel een token in PiPup in.",
+      "rate_limited": "Te veel verkeerde tokens: de tv accepteert er een minuut lang geen. Probeer het zo opnieuw."
     },
     "abort": {
-      "already_configured": "Deze PiPup-tv is al geconfigureerd."
+      "already_configured": "Deze PiPup-tv is al geconfigureerd.",
+      "reconfigure_successful": "De PiPup-tv is opnieuw geconfigureerd.",
+      "reauth_successful": "Het nieuwe token werkt.",
+      "wrong_device": "Dat adres hoort bij een andere PiPup-tv. Voeg die in plaats daarvan toe als nieuw apparaat."
     }
   },
   "entity": {

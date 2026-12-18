@@ -17,13 +17,36 @@
         "data": {
           "token": "Todennustunnus (valinnainen)"
         }
+      },
+      "reconfigure": {
+        "title": "Määritä PiPup-televisio uudelleen",
+        "description": "Muuta, miten Home Assistant tavoittaa laitteen {name}. Laite, entiteetit ja automaatiot säilyvät ennallaan. Jätä tunnus tyhjäksi, jos todennus on pois päältä televisiossa.",
+        "data": {
+          "host": "Isäntä",
+          "port": "Portti",
+          "token": "Todennustunnus"
+        }
+      },
+      "reauth_confirm": {
+        "title": "PiPup-television tunnus",
+        "description": "{name} osoitteessa {host} hylkäsi Home Assistantin tunnuksen tai vaatii nyt sellaisen. Anna televisiossa PiPupiin asetettu tunnus. Jätä kenttä tyhjäksi, jos poistit todennuksen käytöstä.",
+        "data": {
+          "token": "Todennustunnus"
+        }
       }
     },
     "error": {
-      "cannot_connect": "PiPup-sovellukseen ei saatu yhteyttä tähän osoitteeseen."
+      "cannot_connect": "PiPup-sovellukseen ei saatu yhteyttä tähän osoitteeseen.",
+      "invalid_auth": "Televisio hylkäsi tunnuksen. Tarkista se television PiPup-asetuksista.",
+      "forbidden": "Televisio hylkäsi Home Assistantin osoitteen. Lisää Home Assistantin IP-osoite PiPupin sallittuihin IP-osoitteisiin.",
+      "host_refused": "Televisio hyväksyy tämän isäntänimen vain tunnuksen kanssa. Käytä sen IP-osoitetta tai paikallista nimeä (kuten tv.local) tai aseta tunnus PiPupissa.",
+      "rate_limited": "Liian monta väärää tunnusta: televisio ei hyväksy yhtään minuuttiin. Yritä hetken päästä uudelleen."
     },
     "abort": {
-      "already_configured": "Tämä PiPup-TV on jo määritetty."
+      "already_configured": "Tämä PiPup-TV on jo määritetty.",
+      "reconfigure_successful": "PiPup-televisio määritettiin uudelleen.",
+      "reauth_successful": "Uusi tunnus toimii.",
+      "wrong_device": "Osoite kuuluu toiselle PiPup-televisiolle. Lisää se sen sijaan uutena laitteena."
     }
   },
   "entity": {

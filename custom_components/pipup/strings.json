@@ -17,13 +17,36 @@
         "data": {
           "token": "Token (optional)"
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigure the PiPup TV",
+        "description": "Change how Home Assistant reaches {name}. Its device, entities and automations stay as they are. Leave the token empty if authentication is off on the TV.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token for the PiPup TV",
+        "description": "{name} at {host} refused Home Assistant's token, or now asks for one. Enter the token set in PiPup on the TV. Leave it empty if you turned authentication off.",
+        "data": {
+          "token": "Token"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Could not reach PiPup at that address."
+      "cannot_connect": "Could not reach PiPup at that address.",
+      "invalid_auth": "The TV refused the token. Check it in PiPup's settings on the TV.",
+      "forbidden": "The TV refused Home Assistant's address. Add Home Assistant's IP to PiPup's allowed IPs.",
+      "host_refused": "The TV accepts this hostname only with a token. Use its IP address or a local name (such as tv.local), or set a token in PiPup.",
+      "rate_limited": "Too many wrong tokens: the TV accepts none for a minute. Try again shortly."
     },
     "abort": {
-      "already_configured": "This PiPup TV is already configured."
+      "already_configured": "This PiPup TV is already configured.",
+      "reconfigure_successful": "The PiPup TV was reconfigured.",
+      "reauth_successful": "The new token works.",
+      "wrong_device": "That address belongs to a different PiPup TV. Add it as a new device instead."
     }
   },
   "entity": {

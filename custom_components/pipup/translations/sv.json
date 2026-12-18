@@ -17,13 +17,36 @@
         "data": {
           "token": "Token (valfri)"
         }
+      },
+      "reconfigure": {
+        "title": "Konfigurera om PiPup-tv:n",
+        "description": "Ändra hur Home Assistant når {name}. Enheten, entiteterna och automatiseringarna förblir som de är. Lämna token tom om autentisering är avstängd på tv:n.",
+        "data": {
+          "host": "Värd",
+          "port": "Port",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token för PiPup-tv:n",
+        "description": "{name} på {host} avvisade Home Assistants token eller kräver nu en. Ange den token som är inställd i PiPup på tv:n. Lämna fältet tomt om du har stängt av autentisering.",
+        "data": {
+          "token": "Token"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Det gick inte att nå PiPup på den adressen."
+      "cannot_connect": "Det gick inte att nå PiPup på den adressen.",
+      "invalid_auth": "Tv:n avvisade token. Kontrollera den i PiPups inställningar på tv:n.",
+      "forbidden": "Tv:n avvisade Home Assistants adress. Lägg till Home Assistants IP-adress bland PiPups tillåtna IP-adresser.",
+      "host_refused": "Tv:n godtar bara det här värdnamnet med en token. Använd dess IP-adress eller ett lokalt namn (som tv.local), eller ange en token i PiPup.",
+      "rate_limited": "För många felaktiga token: tv:n godtar ingen på en minut. Försök igen om en stund."
     },
     "abort": {
-      "already_configured": "Den här PiPup-TV:n är redan konfigurerad."
+      "already_configured": "Den här PiPup-TV:n är redan konfigurerad.",
+      "reconfigure_successful": "PiPup-tv:n konfigurerades om.",
+      "reauth_successful": "Den nya token fungerar.",
+      "wrong_device": "Adressen tillhör en annan PiPup-tv. Lägg till den som en ny enhet i stället."
     }
   },
   "entity": {

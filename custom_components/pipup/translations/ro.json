@@ -17,13 +17,36 @@
         "data": {
           "token": "Token (opțional)"
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigurează televizorul PiPup",
+        "description": "Schimbă modul în care Home Assistant ajunge la {name}. Dispozitivul, entitățile și automatizările rămân neschimbate. Lasă tokenul gol dacă autentificarea este dezactivată pe televizor.",
+        "data": {
+          "host": "Gazdă",
+          "port": "Port",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token pentru televizorul PiPup",
+        "description": "{name} la {host} a refuzat tokenul Home Assistant sau cere acum unul. Introdu tokenul setat în PiPup pe televizor. Lasă câmpul gol dacă ai dezactivat autentificarea.",
+        "data": {
+          "token": "Token"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Nu s-a putut contacta PiPup la acea adresă."
+      "cannot_connect": "Nu s-a putut contacta PiPup la acea adresă.",
+      "invalid_auth": "Televizorul a refuzat tokenul. Verifică-l în setările PiPup de pe televizor.",
+      "forbidden": "Televizorul a refuzat adresa Home Assistant. Adaugă IP-ul Home Assistant la IP-urile permise din PiPup.",
+      "host_refused": "Televizorul acceptă acest nume de gazdă doar cu un token. Folosește adresa IP sau un nume local (de exemplu tv.local) ori setează un token în PiPup.",
+      "rate_limited": "Prea multe tokenuri greșite: televizorul nu acceptă niciunul timp de un minut. Încearcă din nou în curând."
     },
     "abort": {
-      "already_configured": "Acest TV PiPup este deja configurat."
+      "already_configured": "Acest TV PiPup este deja configurat.",
+      "reconfigure_successful": "Televizorul PiPup a fost reconfigurat.",
+      "reauth_successful": "Noul token funcționează.",
+      "wrong_device": "Această adresă aparține altui televizor PiPup. Adaugă-l mai bine ca dispozitiv nou."
     }
   },
   "entity": {

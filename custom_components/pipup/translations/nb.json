@@ -17,13 +17,36 @@
         "data": {
           "token": "Token (valgfritt)"
         }
+      },
+      "reconfigure": {
+        "title": "Konfigurer PiPup-TV-en på nytt",
+        "description": "Endre hvordan Home Assistant når {name}. Enheten, entitetene og automatiseringene forblir som de er. La tokenet stå tomt hvis autentisering er slått av på TV-en.",
+        "data": {
+          "host": "Vert",
+          "port": "Port",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token for PiPup-TV-en",
+        "description": "{name} på {host} avviste tokenet fra Home Assistant, eller krever nå et. Skriv inn tokenet som er satt i PiPup på TV-en. La feltet stå tomt hvis du har slått av autentisering.",
+        "data": {
+          "token": "Token"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Kunne ikke nå PiPup på den adressen."
+      "cannot_connect": "Kunne ikke nå PiPup på den adressen.",
+      "invalid_auth": "TV-en avviste tokenet. Sjekk det i PiPup-innstillingene på TV-en.",
+      "forbidden": "TV-en avviste adressen til Home Assistant. Legg til IP-adressen til Home Assistant blant de tillatte IP-adressene i PiPup.",
+      "host_refused": "TV-en godtar dette vertsnavnet bare med et token. Bruk IP-adressen eller et lokalt navn (som tv.local), eller angi et token i PiPup.",
+      "rate_limited": "For mange feil tokener: TV-en godtar ingen på ett minutt. Prøv igjen om litt."
     },
     "abort": {
-      "already_configured": "Denne PiPup-TV-en er allerede konfigurert."
+      "already_configured": "Denne PiPup-TV-en er allerede konfigurert.",
+      "reconfigure_successful": "PiPup-TV-en ble konfigurert på nytt.",
+      "reauth_successful": "Det nye tokenet fungerer.",
+      "wrong_device": "Den adressen tilhører en annen PiPup-TV. Legg den heller til som en ny enhet."
     }
   },
   "entity": {

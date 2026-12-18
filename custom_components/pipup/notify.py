@@ -26,7 +26,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
 from . import PipupConfigEntry
-from .api import PipupError
+from .api import PipupAuthError, PipupError
 from .callbacks import issue_token
 from .camera_media import async_camera_media
 from .const import (
@@ -262,6 +262,9 @@ class PipupNotifyEntity(NotifyEntity):
         """Run one request to the TV, turning its errors into Home Assistant errors."""
         try:
             result = await request
+        except PipupAuthError as err:
+            self._coordinator.async_auth_failed()
+            raise HomeAssistantError(f"{self._entry.title}: {err}") from err
         except PipupError as err:
             raise HomeAssistantError(f"{self._entry.title}: {err}") from err
         if not self._coordinator.push_active:

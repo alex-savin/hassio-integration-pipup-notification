@@ -17,13 +17,36 @@
         "data": {
           "token": "Token (opcionális)"
         }
+      },
+      "reconfigure": {
+        "title": "PiPup TV újrakonfigurálása",
+        "description": "Módosítsa, hogyan éri el a Home Assistant a(z) {name} eszközt. Az eszköz, az entitások és az automatizálások változatlanok maradnak. Hagyja üresen a tokent, ha a tévén ki van kapcsolva a hitelesítés.",
+        "data": {
+          "host": "Gazdagép",
+          "port": "Port",
+          "token": "Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token a PiPup TV-hez",
+        "description": "A(z) {name} ({host}) elutasította a Home Assistant tokenjét, vagy mostantól tokent kér. Adja meg a tévén a PiPupban beállított tokent. Hagyja üresen, ha kikapcsolta a hitelesítést.",
+        "data": {
+          "token": "Token"
+        }
       }
     },
     "error": {
-      "cannot_connect": "A PiPup nem érhető el a megadott címen."
+      "cannot_connect": "A PiPup nem érhető el a megadott címen.",
+      "invalid_auth": "A tévé elutasította a tokent. Ellenőrizze a tévén a PiPup beállításaiban.",
+      "forbidden": "A tévé elutasította a Home Assistant címét. Adja hozzá a Home Assistant IP-címét a PiPup engedélyezett IP-címeihez.",
+      "host_refused": "A tévé ezt a gépnevet csak tokennel fogadja el. Használja az IP-címét vagy egy helyi nevet (például tv.local), vagy állítson be tokent a PiPupban.",
+      "rate_limited": "Túl sok hibás token: a tévé egy percig egyet sem fogad el. Próbálja újra kicsit később."
     },
     "abort": {
-      "already_configured": "Ez a PiPup TV már be van állítva."
+      "already_configured": "Ez a PiPup TV már be van állítva.",
+      "reconfigure_successful": "A PiPup TV újrakonfigurálása megtörtént.",
+      "reauth_successful": "Az új token működik.",
+      "wrong_device": "Ez a cím egy másik PiPup TV-hez tartozik. Adja hozzá inkább új eszközként."
     }
   },
   "entity": {

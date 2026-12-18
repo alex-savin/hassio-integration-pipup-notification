@@ -14,7 +14,7 @@ from homeassistant.helpers import device_registry as dr, issue_registry as ir
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
-from .api import PipupClient, PipupError, PipupNotSupportedError
+from .api import PipupAuthError, PipupClient, PipupError, PipupNotSupportedError
 from .const import (
     APP_VERSION_PUSH,
     CONF_PUSH_WEBHOOK_ID,
@@ -66,6 +66,8 @@ class PipupCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._push_url: str | None = None
         self._push_asserted = False  # the TV accepted our webhook URL since it last came online
         self._last_push_event: str | None = None
+        self._auth_checked = False  # the TV accepted our token since it last came online
+        self._auth_failed = False  # the TV refused it; reauthentication was started
 
     # region polling
 
@@ -77,11 +79,55 @@ class PipupCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 _LOGGER.debug("PiPup %s went offline: %s", self.client.base_url, err)
             self.online = False
             self._push_asserted = False  # re-check the TV's webhook when it is back
+            self._auth_checked = False  # and the token
             return self.data or {}
         self.online = True
+        await self._async_check_auth(data)
         await self._async_ensure_push(data)
         self._async_apply_side_effects(data)
         return data
+
+    # endregion
+
+    # region authentication
+
+    @callback
+    def async_auth_failed(self) -> None:
+        """The TV refused our token: ask the user for the current one (Repairs / reauthentication).
+
+        Called by every request that needs the token. The token is not tried again until the entry
+        is reloaded with a new one, so wrong tries do not lock Home Assistant out of the TV.
+        """
+        if not self._auth_failed:
+            _LOGGER.warning(
+                "PiPup %s refused the token; reauthenticate it in Settings > Devices & services",
+                self.config_entry.title,
+            )
+        self._auth_failed = True
+        self.config_entry.async_start_reauth(self.hass)
+
+    async def _async_check_auth(self, status: dict[str, Any]) -> None:
+        """When the TV asks for a token, check ours once each time it comes online.
+
+        /status needs no token, so polling alone would not notice a token set, changed or removed on
+        the TV. This catches a TV that gained a token while Home Assistant had none, or whose token
+        changed while it was off; a change while it stays online shows at the next request that
+        needs the token.
+        """
+        if not status.get("authEnabled"):
+            self._auth_checked = False
+            return
+        if self._auth_checked or self._auth_failed:
+            return
+        try:
+            await self.client.async_check_token()
+        except PipupAuthError:
+            self.async_auth_failed()
+            return
+        except PipupError as err:
+            _LOGGER.debug("Could not check the token on %s: %s", self.client.base_url, err)
+            return
+        self._auth_checked = True
 
     # endregion
 
@@ -97,7 +143,7 @@ class PipupCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         Re-asserted whenever the TV reports pushing off: an app reinstall or data wipe forgets the URL.
         """
-        if not self._push_registered or self._push_url is None:
+        if not self._push_registered or self._push_url is None or self._auth_failed:
             return
         push = status.get("push")
         version = parse_version(status.get("version"))
@@ -108,6 +154,9 @@ class PipupCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             await self.client.async_set_push(self._push_url)
         except PipupNotSupportedError:
+            return
+        except PipupAuthError:
+            self.async_auth_failed()
             return
         except PipupError as err:
             _LOGGER.debug("Could not set the push webhook on %s: %s", self.client.base_url, err)
@@ -172,6 +221,13 @@ class PipupCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._push_asserted = True
         self._async_apply_side_effects(status)
         self.async_set_updated_data(status)
+        if status.get("authEnabled") and not (self._auth_checked or self._auth_failed):
+            # A token was just set on the TV (it pushes its new settings): check ours now.
+            self.config_entry.async_create_background_task(
+                hass, self._async_check_auth(status), "pipup_check_token"
+            )
+        elif not status.get("authEnabled"):
+            self._auth_checked = False
         if event := body.get("event"):
             self._async_fire_push_event(event, body)
         return web.Response(status=200)
